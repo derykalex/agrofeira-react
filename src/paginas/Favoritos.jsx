@@ -510,7 +510,7 @@ export default function Favoritos() {
 
   return (
 
-    <main className="pagina-cliente pagina-favoritos">
+    <section className="pagina-cliente pagina-favoritos">
 
       {/* NAVEGACAO */}
 
@@ -1452,7 +1452,7 @@ export default function Favoritos() {
 
       </footer>
 
-    </main>
+    </section>
 
   );
 

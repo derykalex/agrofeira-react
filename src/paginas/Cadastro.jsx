@@ -408,7 +408,7 @@ export default function Cadastro() {
 
   return (
 
-    <main className="pagina-cliente pagina-cadastro">
+    <section className="pagina-cliente pagina-cadastro">
 
       {/* NAVEGACAO */}
 
@@ -1149,7 +1149,7 @@ export default function Cadastro() {
 
       </footer>
 
-    </main>
+    </section>
 
   );
 

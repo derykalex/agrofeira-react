@@ -310,6 +310,8 @@ export function validarRetirada(
 ) {
 
   const erros = [];
+  const escolhidos = new Set(produtores.map(p => selecionados[String(p.id)]).filter(v => v != null && v !== "").map(String));
+  if (escolhidos.size > 1) erros.push("Escolha um único ponto para todo o pedido.");
 
   for (const produtor of produtores) {
 

@@ -651,7 +651,7 @@ export default function Perfil() {
 
   return (
 
-    <main className="pagina-cliente pagina-perfil">
+    <section className="pagina-cliente pagina-perfil">
 
       {/* NAVEGACAO */}
 
@@ -1743,7 +1743,7 @@ export default function Perfil() {
 
       </footer>
 
-    </main>
+    </section>
 
   );
 

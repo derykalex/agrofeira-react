@@ -572,7 +572,7 @@ export default function Enderecos() {
 
   return (
 
-    <main className="pagina-cliente pagina-enderecos">
+    <section className="pagina-cliente pagina-enderecos">
 
       {/* NAVEGACAO */}
 
@@ -1502,7 +1502,7 @@ export default function Enderecos() {
 
       </footer>
 
-    </main>
+    </section>
 
   );
 

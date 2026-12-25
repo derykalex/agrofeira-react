@@ -209,7 +209,7 @@ export default function Login() {
 
   return (
 
-    <main className="pagina-cliente pagina-login">
+    <section className="pagina-cliente pagina-login">
 
       {/* NAVEGACAO */}
 
@@ -696,7 +696,7 @@ export default function Login() {
 
       </footer>
 
-    </main>
+    </section>
 
   );
 
