@@ -1,68 +1,38 @@
-
+import { useEffect } from "react";
 import useCep from "../hooks/useCep.js";
 
-export default function FormularioEndereco({
-  endereco,
-  onChange,
-}) {
-  const {
-    carregando,
-    erro,
-    consultarCep,
-    limparEndereco,
-  } = useCep();
+export default function FormularioEndereco({ endereco, onChange }) {
+  const { dados, carregando, erro, confirmado, tentarNovamente } = useCep(endereco.cep);
 
   function atualizarCampo(campo, valor) {
-    onChange((anterior) => ({
-      ...anterior,
-      [campo]: valor,
-    }));
-  }
-
-  function formatarCep(valor) {
-    return valor
-      .replace(/\D/g, "")
-      .slice(0, 8)
-      .replace(/^(\d{5})(\d)/, "$1-$2");
+    onChange(anterior => ({ ...anterior, [campo]: valor }));
   }
 
   function alterarCep(valor) {
-    limparEndereco();
-
-    onChange((anterior) => ({
-      ...anterior,
-      cep: formatarCep(valor),
-      logradouro: "",
-      bairro: "",
-      cidade: "",
-      uf: "",
+    const cep = valor.replace(/\D/g, "").slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+    onChange(anterior => ({
+      ...anterior, cep, logradouro: "", bairro: "", cidade: "", uf: "", ibge: "", cepConfirmado: false,
     }));
   }
 
-  async function buscarEndereco() {
-    const resultado = await consultarCep(endereco.cep);
-
-    if (!resultado) return;
-
-    onChange((anterior) => {
-      const cepAtual = anterior.cep.replace(/\D/g, "");
-      const cepConsultado = resultado.cep.replace(/\D/g, "");
-
-      if (cepAtual !== cepConsultado) {
-        return anterior;
-      }
-
-      return {
-        ...anterior,
-        cep: resultado.cep,
-        logradouro: resultado.logradouro,
-        bairro: resultado.bairro,
-        cidade: resultado.cidade,
-        uf: resultado.uf,
-        ibge: resultado.ibge,
-      };
-    });
-  }
+  // Sincroniza o formulário controlado com o resultado confirmado pela API ViaCEP.
+  useEffect(() => {
+    if (!confirmado) {
+      if (endereco.cepConfirmado) onChange(a => ({ ...a, cepConfirmado: false }));
+      return;
+    }
+    if (endereco.cepConfirmado && endereco.ibge === dados.ibge) return;
+    onChange(anterior => ({
+      ...anterior,
+      cep: dados.cep,
+      logradouro: dados.logradouro || anterior.logradouro || "",
+      bairro: dados.bairro || anterior.bairro || "",
+      cidade: dados.localidade,
+      uf: dados.uf,
+      ibge: dados.ibge,
+      cepConfirmado: true,
+    }));
+  }, [confirmado, dados, endereco.cepConfirmado, endereco.ibge, onChange]);
 
   return (
     <section className="formulario-endereco">
@@ -97,7 +67,7 @@ export default function FormularioEndereco({
           <button
             type="button"
             className="botao-buscar-cep"
-            onClick={buscarEndereco}
+            onClick={tentarNovamente}
             disabled={
               carregando ||
               (endereco.cep || "").replace(/\D/g, "")
@@ -116,10 +86,11 @@ export default function FormularioEndereco({
           </p>
         )}
 
+        {confirmado && <p role="status">✓ CEP confirmado: {dados.logradouro}, {dados.bairro} – {dados.localidade}/{dados.uf}.</p>}
+
         {erro && (
           <p className="erro-cep" role="alert">
-            {erro} Você também pode preencher
-            o endereço manualmente.
+            {erro}
           </p>
         )}
       </div>
@@ -228,6 +199,7 @@ export default function FormularioEndereco({
 
           <input
             id="cidade"
+            readOnly
             name="cidade"
             type="text"
             autoComplete="address-level2"
@@ -248,6 +220,7 @@ export default function FormularioEndereco({
 
           <input
             id="uf"
+            readOnly
             name="uf"
             type="text"
             autoComplete="address-level1"
