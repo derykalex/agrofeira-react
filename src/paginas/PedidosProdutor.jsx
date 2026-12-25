@@ -469,7 +469,7 @@ function CartaoPedido({
 
           <strong
             style={{
-              color: "#397b45",
+              color: "var(--paleta-texto-030)",
             }}
           >
 

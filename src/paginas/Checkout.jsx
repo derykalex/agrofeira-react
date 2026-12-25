@@ -1112,7 +1112,7 @@ function CheckoutCliente({
                                 <small
                                   style={{
                                     display: "block",
-                                    color: "#397b45",
+                                    color: "var(--paleta-texto-030)",
                                     fontWeight: 600,
                                   }}
                                 >
@@ -1210,7 +1210,7 @@ function CheckoutCliente({
 
               <small
                 style={{
-                  color: "#68776b",
+                  color: "var(--paleta-texto-150)",
                   display: "block",
                   margin: "8px 0 16px",
                 }}

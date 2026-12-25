@@ -89,7 +89,7 @@
   .cabecalho nav a:hover,
   .cabecalho nav a.active {
     background: var(--cor-suave);
-    color: var(--cor-primaria);
+    color: var(--cor-titulo);
   }
 
   .hero {
@@ -128,7 +128,7 @@
   }
 
   .botao:hover:not(:disabled) {
-    background: #28613e;
+    background: var(--paleta-fundo-006);
   }
 
   .botao:disabled {
@@ -336,7 +336,7 @@
   }
 
   .botao-limpar:hover {
-    background: #28613e;
+    background: var(--paleta-fundo-006);
     transform: translateY(-2px);
   }
 
@@ -408,4 +408,22 @@
 
 @layer componentes {
   .previsao-feira { margin-top: var(--espaco-3); }
+}
+
+@layer utilitarios {
+  input:user-invalid, select:user-invalid, textarea:user-invalid {
+    border: 2px solid var(--cor-erro);
+    outline-color: var(--cor-erro);
+  }
+  .aplicacao, .aplicacao main { min-width: 0; }
+  .checkout-pagina { min-width: 0; max-width: 100%; }
+  .pagina-carrinho > .checkout-pagina { margin-top: var(--espaco-4); padding-inline: 0; }
+  .checkout-pagina .checkout-cabecalho,
+  .pagina-pedido .pedido-detalhe-cabecalho,
+  .pagina-pedidos .pedidos-cabecalho { background: var(--cor-superficie); color: var(--cor-texto); }
+  @media (max-width: 600px) {
+    .pagina-carrinho { padding-inline: 0; }
+    .checkout-layout { min-width: 0; }
+    .aplicacao main { padding-inline: var(--espaco-2); }
+  }
 }

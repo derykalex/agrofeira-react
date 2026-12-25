@@ -106,7 +106,7 @@
     border: 1px solid var(--cor-borda);
     border-radius: 10px;
     background: var(--cor-suave);
-    color: var(--cor-primaria);
+    color: var(--cor-titulo);
     font-size: 1.6rem;
     font-weight: 700;
     cursor: pointer;
@@ -165,16 +165,16 @@
   }
 
   .mensagem-sucesso {
-    background: #dcefe0;
-    color: #245b34;
+    background: var(--paleta-fundo-001);
+    color: var(--paleta-texto-002);
     padding: 14px;
     border-radius: 10px;
     font-weight: 600;
   }
 
   .mensagem-erro {
-    background: #fde7e7;
-    color: #a12222;
+    background: var(--paleta-fundo-003);
+    color: var(--paleta-texto-004);
     padding: 14px;
     border-radius: 10px;
     font-weight: 600;

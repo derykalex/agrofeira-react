@@ -731,8 +731,8 @@ function DetalhePedidoCliente({
               width: "56px",
               height: "56px",
               borderRadius: "50%",
-              background: "#194b32",
-              color: "#ffffff",
+              background: "var(--paleta-fundo-083)",
+              color: "var(--paleta-texto-005)",
               display: "grid",
               placeItems: "center",
               fontSize: "1.5rem",
@@ -764,7 +764,7 @@ function DetalhePedidoCliente({
 
             <small
               style={{
-                color: "#397b45",
+                color: "var(--paleta-texto-030)",
                 fontWeight: 600,
               }}
             >

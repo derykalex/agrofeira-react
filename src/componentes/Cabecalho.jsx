@@ -543,8 +543,8 @@ export default function Cabecalho() {
                 <div
                   style={{
                     padding: "12px",
-                    background: "#e8f1e4",
-                    color: "#194b32",
+                    background: "var(--paleta-fundo-076)",
+                    color: "var(--paleta-texto-062)",
                     fontSize: "0.85rem",
                     overflowWrap: "anywhere",
                   }}

@@ -307,7 +307,7 @@ function GraficoVendas({
                     height: "160px",
                     display: "flex",
                     alignItems: "flex-end",
-                    background: "#edf3e8",
+                    background: "var(--paleta-fundo-206)",
                     borderRadius: "6px",
                   }}
                 >
@@ -317,8 +317,7 @@ function GraficoVendas({
                     style={{
                       width: "100%",
                       height: `${altura}%`,
-                      background:
-                        "linear-gradient(180deg, #83b96d, #194b32)",
+                      background: "linear-gradient(180deg, var(--paleta-fundo-207), var(--paleta-fundo-083))",
                       borderRadius: "6px 6px 0 0",
                       transition: "height 0.4s ease",
                     }}
@@ -450,7 +449,7 @@ function DistribuicaoPedidos({ pedidos }) {
               className="produtor-distribuicao-trilho"
               style={{
                 height: "8px",
-                background: "#e8eee5",
+                background: "var(--paleta-fundo-132)",
                 borderRadius: "10px",
                 overflow: "hidden",
               }}

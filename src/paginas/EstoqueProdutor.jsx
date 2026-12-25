@@ -158,7 +158,7 @@ function BarraEstoque({ produto }) {
       <div
         style={{
           height: "9px",
-          background: "#e8eee5",
+          background: "var(--paleta-fundo-132)",
           borderRadius: "10px",
           overflow: "hidden",
         }}

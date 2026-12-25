@@ -502,7 +502,7 @@ function HistoricoCliente({ cliente }) {
             style={{
               display: "block",
               marginTop: "20px",
-              color: "#68776b",
+              color: "var(--paleta-texto-150)",
             }}
           >
             Pedidos realizados antes da integração
@@ -562,8 +562,8 @@ function HistoricoCliente({ cliente }) {
             width: "56px",
             height: "56px",
             borderRadius: "50%",
-            background: "#194b32",
-            color: "#ffffff",
+            background: "var(--paleta-fundo-083)",
+            color: "var(--paleta-texto-005)",
             display: "grid",
             placeItems: "center",
             fontSize: "1.5rem",

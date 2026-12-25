@@ -738,7 +738,7 @@ function DetalheProduto({
 
                 textAlign: "center",
 
-                background: "#e8f1e4",
+                background: "var(--paleta-fundo-076)",
 
                 borderRadius: "16px",
 
@@ -916,7 +916,7 @@ function DetalheProduto({
 
               style={{
 
-                color: "#397b45",
+                color: "var(--paleta-texto-030)",
 
                 fontSize: "0.85rem",
 
@@ -1064,9 +1064,9 @@ function DetalheProduto({
 
                   padding: "12px",
 
-                  background: "#fff4df",
+                  background: "var(--paleta-fundo-208)",
 
-                  color: "#80501f",
+                  color: "var(--paleta-texto-090)",
 
                   borderRadius: "8px",
 

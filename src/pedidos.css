@@ -15,22 +15,21 @@
   .pagina-pedidos,
   .pagina-pedido {
 
-    --ped-verde: var(--cor-primaria, #194b32);
-    --ped-verde-medio: #397b45;
-    --ped-verde-claro: #eaf4e7;
-    --ped-fundo: #f5f7f1;
-    --ped-branco: var(--cor-superficie, #ffffff);
-    --ped-borda: var(--cor-borda, #dce5d9);
-    --ped-texto: var(--cor-texto, #253b2b);
-    --ped-suave: var(--cor-texto-suave, #68776b);
-    --ped-terra: #a77b43;
-    --ped-erro: #b83232;
+
+
+
+
+
+
+
+
+
 
     width: 100%;
     max-width: 1280px;
     margin: 0 auto;
     padding: 32px 20px 60px;
-    color: var(--ped-texto);
+    color: var(--cor-texto);
     box-sizing: border-box;
 
     animation: pedidosEntrada 0.4s ease;
@@ -56,7 +55,7 @@
   .pagina-pedido h3,
   .pagina-pedido h4 {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
 
   }
 
@@ -92,7 +91,7 @@
   .pedidos-cabecalho p,
   .pedido-detalhe-cabecalho p {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     line-height: 1.6;
     margin: 0;
 
@@ -103,7 +102,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-weight: 650;
     text-decoration: none;
     transition: transform 0.2s ease;
@@ -140,10 +139,10 @@
     min-width: 0;
     min-height: 160px;
     padding: 22px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 16px;
-    box-shadow: 0 5px 18px rgba(25, 75, 50, 0.06);
+    box-shadow: 0 5px 18px var(--paleta-sombra-007);
 
     transition:
       transform 0.25s ease,
@@ -154,7 +153,7 @@
   .pedido-indicador:hover {
 
     transform: translateY(-4px);
-    box-shadow: 0 9px 24px rgba(25, 75, 50, 0.12);
+    box-shadow: 0 9px 24px var(--paleta-sombra-008);
 
   }
 
@@ -165,7 +164,7 @@
     justify-content: center;
     width: 48px;
     height: 48px;
-    background: var(--ped-verde-claro);
+    background: var(--paleta-fundo-009);
     border-radius: 12px;
     font-size: 1.6rem;
 
@@ -173,7 +172,7 @@
 
   .pedido-indicador > span:not(.indicador-icone) {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.88rem;
     font-weight: 600;
 
@@ -181,7 +180,7 @@
 
   .pedido-indicador > strong {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: clamp(1.2rem, 2.4vw, 1.9rem);
     font-weight: 800;
     line-height: 1.3;
@@ -207,10 +206,10 @@
     gap: 16px;
     padding: 22px;
     margin-bottom: 22px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(25, 75, 50, 0.05);
+    box-shadow: 0 4px 16px var(--paleta-sombra-010);
 
   }
 
@@ -225,7 +224,7 @@
 
   .campo-filtro-pedido label {
 
-    color: var(--ped-texto);
+    color: var(--cor-texto);
     font-size: 0.88rem;
     font-weight: 650;
 
@@ -238,10 +237,10 @@
     min-width: 0;
     min-height: 46px;
     padding: 12px 14px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
-    color: var(--ped-texto);
+    color: var(--cor-texto);
     font-size: 0.9rem;
     outline: none;
 
@@ -254,14 +253,14 @@
   .campo-filtro-pedido input:focus,
   .campo-filtro-pedido select:focus {
 
-    border-color: var(--ped-verde-medio);
-    box-shadow: 0 0 0 3px rgba(57, 123, 69, 0.12);
+    border-color: var(--paleta-borda-011);
+    box-shadow: 0 0 0 3px var(--paleta-sombra-012);
 
   }
 
   .campo-filtro-pedido input::placeholder {
 
-    color: #929b91;
+    color: var(--paleta-texto-013);
 
   }
 
@@ -269,10 +268,10 @@
 
     min-height: 46px;
     padding: 12px 18px;
-    border: 1px solid var(--ped-verde);
+    border: 1px solid var(--cor-primaria);
     border-radius: 10px;
     background: transparent;
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
@@ -282,14 +281,14 @@
 
   .botao-limpar-filtros:hover {
 
-    background: var(--ped-verde-claro);
+    background: var(--paleta-fundo-009);
 
   }
 
   .pedidos-resultados {
 
     margin: 16px 0;
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.9rem;
 
   }
@@ -313,10 +312,10 @@
     flex-direction: column;
     min-width: 0;
     padding: 24px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(25, 75, 50, 0.07);
+    box-shadow: 0 5px 20px var(--paleta-sombra-014);
 
     transition:
       transform 0.25s ease,
@@ -327,7 +326,7 @@
   .cartao-pedido:hover {
 
     transform: translateY(-3px);
-    box-shadow: 0 10px 26px rgba(25, 75, 50, 0.12);
+    box-shadow: 0 10px 26px var(--paleta-sombra-008);
 
   }
 
@@ -357,7 +356,7 @@
   .pedido-legenda {
 
     display: block;
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.78rem;
     font-weight: 600;
     margin-bottom: 6px;
@@ -367,7 +366,7 @@
   .pedido-numero {
 
     margin: 0 0 8px;
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: 1.05rem;
     font-weight: 800;
     line-height: 1.5;
@@ -377,7 +376,7 @@
 
   .pedido-data {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.85rem;
     margin: 0;
 
@@ -390,10 +389,10 @@
     justify-content: center;
     flex-shrink: 0;
     padding: 7px 12px;
-    border: 1px solid #b9dcb7;
+    border: 1px solid var(--paleta-borda-015);
     border-radius: 30px;
-    background: #e6f5e3;
-    color: #276438;
+    background: var(--paleta-fundo-016);
+    color: var(--paleta-texto-017);
     font-size: 0.75rem;
     font-weight: 700;
 
@@ -410,7 +409,7 @@
     gap: 12px;
     padding: 16px;
     margin: 20px 0;
-    background: var(--ped-fundo);
+    background: var(--paleta-fundo-018);
     border-radius: 12px;
 
   }
@@ -426,14 +425,14 @@
 
   .pedido-info span {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.75rem;
 
   }
 
   .pedido-info strong {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: 0.88rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -465,7 +464,7 @@
     align-items: center;
     gap: 14px;
     padding: 14px 0;
-    border-bottom: 1px solid var(--ped-borda);
+    border-bottom: 1px solid var(--cor-borda);
 
   }
 
@@ -476,8 +475,8 @@
     height: 64px;
     flex-shrink: 0;
     object-fit: cover;
-    background: var(--ped-fundo);
-    border: 1px solid var(--ped-borda);
+    background: var(--paleta-fundo-018);
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
 
   }
@@ -495,14 +494,14 @@
 
   .pedido-produto-info strong {
 
-    color: var(--ped-texto);
+    color: var(--cor-texto);
     font-size: 0.9rem;
 
   }
 
   .pedido-produto-info small {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.78rem;
     line-height: 1.5;
 
@@ -511,7 +510,7 @@
   .pedido-produto > strong,
   .pedido-produto-total {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: 0.9rem;
     font-weight: 750;
     flex-shrink: 0;
@@ -521,7 +520,7 @@
   .pedido-mais-produtos {
 
     padding: 10px 0;
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.85rem;
     font-style: italic;
 
@@ -534,8 +533,8 @@
   .cartao-pedido-financeiro {
 
     padding: 16px;
-    background: var(--ped-fundo);
-    border: 1px solid var(--ped-borda);
+    background: var(--paleta-fundo-018);
+    border: 1px solid var(--cor-borda);
     border-radius: 12px;
 
   }
@@ -553,13 +552,13 @@
 
   .pedido-linha span {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
 
   }
 
   .pedido-linha strong {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-variant-numeric: tabular-nums;
 
   }
@@ -573,13 +572,13 @@
     gap: 12px;
     padding-top: 16px;
     margin-top: 16px;
-    border-top: 1px solid var(--ped-borda);
+    border-top: 1px solid var(--cor-borda);
 
   }
 
   .pedido-total span {
 
-    color: var(--ped-texto);
+    color: var(--cor-texto);
     font-size: 0.95rem;
     font-weight: 650;
 
@@ -587,7 +586,7 @@
 
   .pedido-total strong {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: clamp(1.4rem, 3vw, 1.9rem);
     font-weight: 850;
     font-variant-numeric: tabular-nums;
@@ -607,10 +606,10 @@
     gap: 8px;
     min-height: 46px;
     padding: 13px 20px;
-    border: 1px solid var(--ped-verde);
+    border: 1px solid var(--cor-primaria);
     border-radius: 10px;
-    background: var(--ped-verde);
-    color: #ffffff;
+    background: var(--cor-primaria);
+    color: var(--paleta-texto-005);
     text-decoration: none;
     text-align: center;
     font-size: 0.9rem;
@@ -627,10 +626,10 @@
   .pagina-pedidos .botao:hover,
   .pagina-pedido .botao:hover {
 
-    background: var(--ped-verde-medio);
-    border-color: var(--ped-verde-medio);
+    background: var(--paleta-fundo-019);
+    border-color: var(--paleta-borda-011);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(25, 75, 50, 0.15);
+    box-shadow: 0 5px 15px var(--paleta-sombra-020);
 
   }
 
@@ -663,11 +662,11 @@
 
     padding: 18px;
     margin-top: 24px;
-    background: #edf5e9;
-    border: 1px solid #d3e5d0;
-    border-left: 4px solid var(--ped-verde-medio);
+    background: var(--paleta-fundo-021);
+    border: 1px solid var(--paleta-borda-022);
+    border-left: 4px solid var(--paleta-borda-011);
     border-radius: 12px;
-    color: #365c3b;
+    color: var(--paleta-texto-023);
 
   }
 
@@ -706,11 +705,11 @@
     min-height: 300px;
     margin: 30px auto;
     padding: 36px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 20px;
     text-align: center;
-    box-shadow: 0 6px 24px rgba(25, 75, 50, 0.07);
+    box-shadow: 0 6px 24px var(--paleta-sombra-014);
 
   }
 
@@ -721,7 +720,7 @@
     align-items: center;
     width: 90px;
     height: 90px;
-    background: var(--ped-verde-claro);
+    background: var(--paleta-fundo-009);
     border-radius: 50%;
     font-size: 2.8rem;
 
@@ -742,7 +741,7 @@
   .pedidos-erro p,
   .pedidos-sem-resultados p {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     margin: 0;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -751,13 +750,13 @@
 
   .pedidos-erro {
 
-    border-color: #efc7c7;
+    border-color: var(--paleta-borda-024);
 
   }
 
   .pedidos-erro h1 {
 
-    color: var(--ped-erro);
+    color: var(--paleta-texto-025);
 
   }
 
@@ -766,8 +765,8 @@
     content: "";
     width: 42px;
     height: 42px;
-    border: 4px solid #dcebd8;
-    border-top-color: var(--ped-verde-medio);
+    border: 4px solid var(--paleta-borda-026);
+    border-top-color: var(--paleta-borda-011);
     border-radius: 50%;
 
     animation: pedidosCarregando 0.8s linear infinite;
@@ -782,10 +781,10 @@
 
     padding: 26px;
     margin-bottom: 24px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(25, 75, 50, 0.06);
+    box-shadow: 0 5px 18px var(--paleta-sombra-007);
 
   }
 
@@ -797,7 +796,7 @@
 
   .pedido-identificacao > p {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.9rem;
     margin: 14px 0;
 
@@ -809,10 +808,10 @@
     align-items: center;
     gap: 8px;
     padding: 10px 15px;
-    border: 1px solid var(--ped-borda);
+    border: 1px solid var(--cor-borda);
     border-radius: 9px;
-    background: var(--ped-fundo);
-    color: var(--ped-verde);
+    background: var(--paleta-fundo-018);
+    color: var(--cor-titulo);
     font-size: 0.85rem;
     font-weight: 650;
     cursor: pointer;
@@ -822,7 +821,7 @@
 
   .botao-copiar-pedido:hover {
 
-    background: var(--ped-verde-claro);
+    background: var(--paleta-fundo-009);
 
   }
 
@@ -831,8 +830,8 @@
     padding: 10px 14px;
     margin-top: 14px;
     border-radius: 9px;
-    background: var(--ped-fundo);
-    color: var(--ped-texto);
+    background: var(--paleta-fundo-018);
+    color: var(--cor-texto);
     font-size: 0.85rem;
 
   }
@@ -864,10 +863,10 @@
 
     min-width: 0;
     padding: 24px;
-    background: var(--ped-branco);
-    border: 1px solid var(--ped-borda);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(25, 75, 50, 0.06);
+    box-shadow: 0 5px 20px var(--paleta-sombra-007);
 
   }
 
@@ -888,9 +887,9 @@
 
     padding: 18px;
     margin-bottom: 18px;
-    border: 1px solid var(--ped-borda);
+    border: 1px solid var(--cor-borda);
     border-radius: 14px;
-    background: #fafcf8;
+    background: var(--paleta-fundo-027);
 
   }
 
@@ -923,7 +922,7 @@
 
   .pedido-detalhe-produto p {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.85rem;
     line-height: 1.5;
     margin: 0;
@@ -942,14 +941,14 @@
 
   .pedido-subtotal-produtor span {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.85rem;
 
   }
 
   .pedido-subtotal-produtor strong {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: 1rem;
 
   }
@@ -973,22 +972,22 @@
     min-width: 0;
     gap: 8px;
     padding: 14px;
-    border: 1px solid var(--ped-borda);
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
-    background: var(--ped-fundo);
+    background: var(--paleta-fundo-018);
 
   }
 
   .pedido-campo span {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.8rem;
 
   }
 
   .pedido-campo strong {
 
-    color: var(--ped-texto);
+    color: var(--cor-texto);
     font-size: 0.95rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -1003,9 +1002,9 @@
 
     padding: 18px;
     margin-bottom: 14px;
-    background: var(--ped-fundo);
-    border: 1px solid var(--ped-borda);
-    border-left: 4px solid var(--ped-verde-medio);
+    background: var(--paleta-fundo-018);
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--paleta-borda-011);
     border-radius: 12px;
 
   }
@@ -1068,7 +1067,7 @@
     bottom: 0;
     left: 19px;
     width: 2px;
-    background: #c7ddc3;
+    background: var(--paleta-fundo-028);
 
   }
 
@@ -1080,10 +1079,10 @@
     flex-shrink: 0;
     width: 40px;
     height: 40px;
-    background: var(--ped-verde-claro);
-    border: 1px solid #c7ddc3;
+    background: var(--paleta-fundo-009);
+    border: 1px solid var(--paleta-borda-029);
     border-radius: 50%;
-    color: var(--ped-verde-medio);
+    color: var(--paleta-texto-030);
     font-weight: 800;
 
   }
@@ -1105,7 +1104,7 @@
 
   .pedido-evento-info p {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.85rem;
     line-height: 1.6;
     margin: 0 0 8px;
@@ -1114,7 +1113,7 @@
 
   .pedido-evento-info small {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.75rem;
 
   }
@@ -1135,7 +1134,7 @@
     height: 1px;
     margin: 18px 0;
     border: none;
-    background: var(--ped-borda);
+    background: var(--cor-borda);
 
   }
 
@@ -1186,9 +1185,9 @@
     min-height: 46px;
     padding: 12px 16px;
     background: transparent;
-    border: 1px solid var(--ped-verde);
+    border: 1px solid var(--cor-primaria);
     border-radius: 10px;
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     text-align: center;
     text-decoration: none;
     font-size: 0.85rem;
@@ -1204,7 +1203,7 @@
   .botao-compartilhar-pedido:hover,
   .botao-voltar-pedidos:hover {
 
-    background: var(--ped-verde-claro);
+    background: var(--paleta-fundo-009);
     transform: translateY(-2px);
 
   }
@@ -1217,14 +1216,14 @@
 
     margin-top: 30px;
     padding: 26px;
-    border-top: 1px solid var(--ped-borda);
+    border-top: 1px solid var(--cor-borda);
     text-align: center;
 
   }
 
   .pedido-rodape strong {
 
-    color: var(--ped-verde);
+    color: var(--cor-titulo);
     font-size: 1.5rem;
     font-weight: 850;
 
@@ -1232,7 +1231,7 @@
 
   .pedido-rodape p {
 
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.85rem;
     margin: 6px 0;
 
@@ -1241,7 +1240,7 @@
   .pedido-rodape small {
 
     display: block;
-    color: var(--ped-suave);
+    color: var(--cor-texto-suave);
     font-size: 0.75rem;
     margin-top: 14px;
 
@@ -1258,7 +1257,7 @@
   .pagina-pedido button:focus-visible,
   .pagina-pedido a:focus-visible {
 
-    outline: 3px solid var(--ped-terra);
+    outline: 3px solid var(--paleta-borda-031);
     outline-offset: 3px;
 
   }
@@ -1553,8 +1552,8 @@
 
     margin: 0 !important;
     padding: 0 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: var(--paleta-fundo-032) !important;
+    color: var(--paleta-texto-033) !important;
 
   }
 
@@ -1587,8 +1586,8 @@
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: var(--paleta-fundo-032) !important;
+    color: var(--paleta-texto-033) !important;
     font-size: 10pt !important;
     animation: none !important;
     transform: none !important;
@@ -1649,8 +1648,8 @@
   .pedido-detalhe-resumo,
   .pedido-indicador {
 
-    background: #ffffff !important;
-    border: 1px solid #cccccc !important;
+    background: var(--paleta-fundo-032) !important;
+    border: 1px solid var(--paleta-borda-034) !important;
     box-shadow: none !important;
     border-radius: 6px !important;
     padding: 12px !important;
@@ -1711,7 +1710,7 @@
   .pedido-grupo-produtor {
 
     padding: 10px !important;
-    background: #ffffff !important;
+    background: var(--paleta-fundo-032) !important;
 
   }
 
@@ -1725,7 +1724,7 @@
   .pedido-campo {
 
     padding: 8px !important;
-    background: #ffffff !important;
+    background: var(--paleta-fundo-032) !important;
 
   }
 

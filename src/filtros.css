@@ -59,7 +59,7 @@
 
   .botao-limpar {
     background: var(--cor-primaria);
-    color: white;
+    color: var(--paleta-texto-005);
     border: none;
     border-radius: 10px;
     padding: 14px 20px;
@@ -70,7 +70,7 @@
   }
 
   .botao-limpar:hover {
-    background: #28613e;
+    background: var(--paleta-fundo-006);
     transform: translateY(-2px);
   }
 

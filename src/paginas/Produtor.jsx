@@ -519,8 +519,8 @@ function PerfilPublicoProdutor({
                 <div
                   key={item.titulo}
                   style={{
-                    background: "#e8f1e4",
-                    color: "#194b32",
+                    background: "var(--paleta-fundo-076)",
+                    color: "var(--paleta-texto-062)",
                     padding: "16px",
                     borderRadius: "12px",
                     display: "grid",
@@ -1063,7 +1063,7 @@ function ItemProduto({ produto }) {
         <small>{produto.categoriaNome}</small>
       )}
 
-      <strong style={{ color: "#397b45" }}>
+      <strong style={{ color: "var(--paleta-texto-030)" }}>
 
         {precoValido
           ? formatarPreco(preco)
@@ -1088,7 +1088,7 @@ function ItemProduto({ produto }) {
       </small>
 
       {estaNaSafra(produto.safra) && (
-        <small style={{ color: "#397b45" }}>
+        <small style={{ color: "var(--paleta-texto-030)" }}>
           🌿 Na safra
         </small>
       )}
