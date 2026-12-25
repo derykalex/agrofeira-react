@@ -508,6 +508,7 @@ export default function PainelProdutor() {
 
   /* ATUALIZAR PEDIDOS AO ABRIR */
 
+  // Sincroniza o painel do produtor com pedidos registrados no localStorage.
   useEffect(() => {
 
     if (autenticado) {

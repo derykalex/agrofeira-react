@@ -109,12 +109,14 @@ export default function Cabecalho() {
 
   /* FECHAR AO MUDAR DE PAGINA */
 
+  // Sincroniza os menus abertos com a navegação e a URL do navegador.
   useEffect(() => {
     fecharMenus();
   }, [location.pathname]);
 
   /* FECHAR QUANDO A SESSAO TERMINAR */
 
+  // Sincroniza os menus de conta com as sessões do cliente e do produtor.
   useEffect(() => {
     if (!autenticado) {
       setMenuAberto(false);
@@ -129,6 +131,7 @@ export default function Cabecalho() {
      CLIQUE EXTERNO E ACESSIBILIDADE
      ======================================== */
 
+  // Sincroniza fechamento dos menus com cliques externos e teclado do navegador.
   useEffect(() => {
 
     function clicarFora(evento) {

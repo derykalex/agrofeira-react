@@ -225,6 +225,7 @@ function HistoricoCliente({ cliente }) {
      CARREGAMENTO E SINCRONIZACAO
      ======================================== */
 
+  // Sincroniza o histórico individual com os pedidos no localStorage e eventos storage.
   useEffect(() => {
     carregarPedidos();
 

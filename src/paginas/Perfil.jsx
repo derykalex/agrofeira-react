@@ -272,6 +272,7 @@ export default function Perfil() {
      6. CARREGAR HISTORICO
      ======================================== */
 
+  // Sincroniza o histórico do cliente com o localStorage e eventos de outras abas.
   useEffect(() => {
 
     function atualizarPedidos() {
@@ -346,6 +347,7 @@ export default function Perfil() {
      7. SINCRONIZAR DADOS CADASTRAIS
      ======================================== */
 
+  // Sincroniza o formulário com os dados cadastrais recuperados do armazenamento local.
   useEffect(() => {
 
     setFormulario({

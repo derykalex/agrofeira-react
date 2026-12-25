@@ -35,7 +35,6 @@ import {
 
 const CHAVE = "agrofeira-carrinho";
 
-const TOLERANCIA = 0.000001;
 
 /* ==========================================
    02. FUNCOES AUXILIARES
@@ -215,6 +214,7 @@ export default function CarrinhoProvider({
      07. PERSISTENCIA DO CARRINHO
      ======================================== */
 
+  // Sincroniza o estado do carrinho com o localStorage.
   useEffect(() => {
 
     try {
@@ -871,6 +871,7 @@ export default function CarrinhoProvider({
      13. SINCRONIZACAO AUTOMATICA
      ======================================== */
 
+  // Sincroniza estoque e disponibilidade com eventos da API, armazenamento e foco da janela.
   useEffect(() => {
 
     function aoAtualizarDados(evento) {

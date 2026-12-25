@@ -242,6 +242,7 @@ function DetalhePedidoCliente({
      CONSULTAR PEDIDO DO CLIENTE
      ======================================== */
 
+  // Sincroniza o detalhe do pedido com o localStorage e suas alterações em outras abas.
   useEffect(() => {
     function carregarPedido() {
       setCarregando(true);

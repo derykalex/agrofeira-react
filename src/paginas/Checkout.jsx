@@ -373,6 +373,7 @@ function CheckoutCliente({
      CARREGAR DADOS DOS PRODUTORES
      ======================================== */
 
+  // Sincroniza os produtores do carrinho com a API integrada e cancela requisições antigas.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -419,10 +420,12 @@ function CheckoutCliente({
 
   }, [chaveProdutores, tentativa]);
 
+  // Sincroniza o carrinho com estoque e disponibilidade atuais ao abrir a finalização.
   useEffect(() => {
     sincronizarCarrinho();
   }, [sincronizarCarrinho]);
 
+  // Sincroniza a atualização dos produtores com eventos locais e de outras abas.
   useEffect(() => {
     function atualizar(evento) {
       const chave = evento.type === "storage" ? evento.key : evento.detail?.chave;

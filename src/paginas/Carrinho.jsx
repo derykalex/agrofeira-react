@@ -53,7 +53,7 @@ export default function Carrinho() {
 
         <p>
           Conheça os produtos dos agricultores
-          da nossa região.
+          da nossa região. Não é possível finalizar um pedido com o carrinho vazio.
         </p>
 
         <Link className="botao" to="/catalogo">
@@ -134,7 +134,7 @@ export default function Carrinho() {
                         <button
                           type="button"
                           aria-label={`Diminuir ${produto.nome}`}
-                          disabled={quantidade <= passo}
+                          disabled={quantidade - passo <= 0}
                           onClick={() =>
                             alterarQuantidade(
                               produto.id,

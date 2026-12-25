@@ -218,6 +218,7 @@ export default function Catalogo() {
      07. FOCO INICIAL
      ======================================== */
 
+  // Sincroniza o foco do campo de pesquisa com o DOM.
   useEffect(() => {
 
     campoBusca.current?.focus();
@@ -228,6 +229,7 @@ export default function Catalogo() {
      08. ATALHO DE PESQUISA
      ======================================== */
 
+  // Sincroniza o atalho / com os eventos do teclado do navegador.
   useEffect(() => {
 
     function aoTeclar(evento) {

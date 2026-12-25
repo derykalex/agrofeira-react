@@ -111,6 +111,7 @@ export default function useApi(url) {
      05. SINCRONIZACAO DOS DADOS
      ======================================== */
 
+  // Sincroniza consultas integradas com eventos de armazenamento, dados locais e foco da janela.
   useEffect(() => {
 
     if (!consultaIntegrada(url)) {
@@ -209,6 +210,7 @@ export default function useApi(url) {
      06. CONSULTA DA API INTEGRADA
      ======================================== */
 
+  // Sincroniza os dados da tela com a API HTTP, cancelando requisições antigas.
   useEffect(() => {
 
     if (!url) return;

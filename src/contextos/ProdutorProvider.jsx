@@ -930,6 +930,7 @@ export default function ProdutorProvider({
     setEstado(novoEstado);
   }
 
+  // Sincroniza registros locais e pedidos com eventos de armazenamento, dados e foco.
   useEffect(() => {
     function sincronizar(chave) {
       if (chave == null || [CHAVE_PRODUTORES, CHAVE_PRODUTOS, CHAVE_SESSAO].includes(chave)) {

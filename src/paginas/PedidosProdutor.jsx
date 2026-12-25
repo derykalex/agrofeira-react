@@ -878,6 +878,7 @@ function GerenciamentoPedidos({ produtor }) {
 
   /* ATUALIZAR AO ENTRAR NA PAGINA */
 
+  // Sincroniza os pedidos recebidos com o armazenamento local na entrada do painel.
   useEffect(() => {
 
     atualizarPedidos();
