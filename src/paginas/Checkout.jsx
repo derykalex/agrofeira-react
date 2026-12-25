@@ -8,11 +8,12 @@
 import {
   useState,
   useEffect,
-  useMemo,
   useRef,
 } from "react";
 
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import useApi from "../hooks/useApi.js";
+import { pontosComuns, entrega } from "../utils/pontosComuns.js";
 
 import {
   API_BASE, consultarApi, CHAVES_STORAGE, EVENTO_DADOS,
@@ -21,8 +22,6 @@ import {
 import useCarrinho from "../hooks/useCarrinho.js";
 import useCliente from "../hooks/useCliente.js";
 
-import ModalidadeEntrega
-  from "../componentes/ModalidadeEntrega.jsx";
 
 import FormularioEndereco
   from "../componentes/FormularioEndereco.jsx";
@@ -234,125 +233,11 @@ async function consultarProdutores(ids, signal) {
    COMPONENTE PRINCIPAL
    ========================================== */
 
-export default function Checkout() {
-  const {
-    itens,
-  } = useCarrinho();
-
-  const {
-    cliente,
-    autenticado,
-    enderecos,
-    enderecoPadrao,
-  } = useCliente();
-
-  /* CARRINHO VAZIO PARA VISITANTES */
-
-  if (!autenticado && itens.length === 0) {
-    return (
-      <main className="checkout-pagina">
-        <section className="checkout-vazio">
-          <h1>🛒 Seu carrinho está vazio</h1>
-
-          <p>
-            Adicione produtos para continuar.
-          </p>
-
-          <Link
-            to="/catalogo"
-            className="botao-voltar"
-          >
-            Explorar produtos
-          </Link>
-        </section>
-      </main>
-    );
-  }
-
-  /* SOLICITAR LOGIN */
-
-  if (!autenticado || !cliente) {
-    return (
-      <main className="checkout-pagina">
-
-        <section className="checkout-vazio">
-
-          <div
-            style={{
-              fontSize: "3rem",
-              marginBottom: "16px",
-            }}
-          >
-            👤
-          </div>
-
-          <h1>Identifique-se para continuar</h1>
-
-          <p>
-            Entre na sua conta AgroFeira
-            para finalizar seu pedido.
-          </p>
-
-          <p>
-            Os produtos do seu carrinho
-            serão preservados.
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gap: "12px",
-              marginTop: "24px",
-            }}
-          >
-            <Link
-              to="/login"
-              state={{ destino: "/checkout" }}
-              className="botao-finalizar"
-            >
-              Entrar na minha conta
-            </Link>
-
-            <Link
-              to="/cadastro"
-              state={{ destino: "/checkout" }}
-              className="botao-voltar"
-            >
-              Criar minha conta
-            </Link>
-
-            <Link
-              to="/carrinho"
-              className="botao-voltar"
-            >
-              ← Voltar ao carrinho
-            </Link>
-          </div>
-
-          <div
-            className="aviso-modalidade"
-            style={{ marginTop: "20px" }}
-          >
-            Ambiente de demonstração acadêmica.
-            Utilize somente dados fictícios.
-          </div>
-
-        </section>
-
-      </main>
-    );
-  }
-
-  /* CHECKOUT INDIVIDUAL POR CLIENTE */
-
-  return (
-    <CheckoutCliente
-      key={cliente.id}
-      cliente={cliente}
-      enderecos={enderecos}
-      enderecoPadrao={enderecoPadrao}
-    />
-  );
+export default function Checkout({ integrado = false }) {
+  const { cliente, autenticado, enderecos, enderecoPadrao } = useCliente();
+  const comprador = autenticado && cliente ? cliente : { id: "visitante-local", nome: "", telefone: "" };
+  return <CheckoutCliente key={comprador.id} cliente={comprador}
+    enderecos={autenticado ? enderecos : []} enderecoPadrao={autenticado ? enderecoPadrao : null} integrado={integrado} />;
 }
 
 /* ==========================================
@@ -363,7 +248,13 @@ function CheckoutCliente({
   cliente,
   enderecos,
   enderecoPadrao,
+  integrado,
 }) {
+  const navigate = useNavigate();
+  const [nomeComprador, setNomeComprador] = useState(cliente.nome ?? "");
+  const [telefoneComprador, setTelefoneComprador] = useState(cliente.telefone ?? "");
+  const [pontoId, setPontoId] = useState("");
+  const consultaPontos = useApi(API_BASE + "/pontos-retirada.json");
   const {
     itens,
     limpar,
@@ -375,8 +266,6 @@ function CheckoutCliente({
     erroSincronizacao,
   } = useCarrinho();
 
-  const [modalidade, setModalidade] =
-    useState("entrega");
 
   const [endereco, setEndereco] =
     useState(
@@ -392,10 +281,6 @@ function CheckoutCliente({
       : ""
   );
 
-  const [
-    pontosSelecionados,
-    setPontosSelecionados,
-  ] = useState({});
 
   const [produtores, setProdutores] =
     useState([]);
@@ -557,86 +442,26 @@ function CheckoutCliente({
      VALIDACAO AUTOMATICA
      ======================================== */
 
-  const validacao = useMemo(
-    () =>
-      validarPedido({
-        itens,
-        produtores,
-        modalidade,
-        endereco,
-        pontosSelecionados,
-      }),
-    [
-      itens,
-      produtores,
-      modalidade,
-      endereco,
-      pontosSelecionados,
-    ]
-  );
+  const comuns = pontosComuns(consultaPontos.dados, produtores);
+  const pontoEscolhido = comuns.find(p => String(p.id) === pontoId);
+  const modalidade = pontoEscolhido ? (entrega(pontoEscolhido) ? "entrega" : "retirada") : "";
+  const pontosSelecionados = Object.fromEntries(produtores.map(p => [p.id, pontoEscolhido?.id]));
+  const produtoresValidacao = produtores.map(p => ({ ...p, pontosRetirada: comuns.filter(x => !entrega(x)) }));
+  const faltasComprador = [
+    !nomeComprador.trim() && "Informe o nome do comprador.",
+    telefoneComprador.replace(/\D/g, "").length < 10 && "Informe um telefone com pelo menos 10 dígitos.",
+    !pontoEscolhido && "Selecione um ponto de recebimento.",
+    modalidade === "entrega" && !endereco.cepConfirmado && "Confirme o CEP de entrega.",
+  ].filter(Boolean);
 
-  /* DISPONIBILIDADE DAS MODALIDADES */
-
-  const entregaDisponivel =
-    produtores.length > 0 &&
-    produtores.every(
-      (produtor) =>
-        produtor.entregaDisponivel !== false
-    );
-
-  const retiradaDisponivel =
-    produtores.length > 0 &&
-    produtores.every(
-      (produtor) =>
-        produtor.pontosRetirada.length > 0
-    );
-
-  const dadosProntos =
-    !carregando &&
-    !erro &&
-    chaveCarregada === chaveProdutores;
-
-  /* AJUSTAR MODALIDADE INDISPONIVEL */
-
-  useEffect(() => {
-    if (!dadosProntos) return;
-
-    if (
-      modalidade === "entrega" &&
-      !entregaDisponivel &&
-      retiradaDisponivel
-    ) {
-      setModalidade("retirada");
-    }
-
-    if (
-      modalidade === "retirada" &&
-      !retiradaDisponivel &&
-      entregaDisponivel
-    ) {
-      setModalidade("entrega");
-    }
-
-  }, [
-    dadosProntos,
-    modalidade,
-    entregaDisponivel,
-    retiradaDisponivel,
-  ]);
-
-  /* ========================================
-     AUTORIZACAO PARA FINALIZAR
-     ======================================== */
-
-  const modalidadeDisponivel =
-    modalidade === "entrega"
-      ? entregaDisponivel
-      : modalidade === "retirada"
-        ? retiradaDisponivel
-        : false;
+  const validacao = validarPedido({
+    itens, produtores: produtoresValidacao, modalidade, endereco, pontosSelecionados,
+  });
+  const dadosProntos = !carregando && !erro && chaveCarregada === chaveProdutores;
+  const modalidadeDisponivel = Boolean(pontoEscolhido) && !consultaPontos.carregando && !consultaPontos.erro;
 
   const podeFinalizar =
-    Boolean(cliente?.id) &&
+    faltasComprador.length === 0 &&
     dadosProntos &&
     modalidadeDisponivel &&
     validacao.valido &&
@@ -679,7 +504,12 @@ function CheckoutCliente({
       if (assinaturaProdutores(produtoresNovos) !== assinaturaProdutores(produtores)) {
         throw new Error("As condições de entrega ou pedido mínimo mudaram. Revise e confirme novamente.");
       }
-      const validacaoFinal = validarPedido({ itens: itensConferidos, produtores: produtoresNovos, modalidade, endereco, pontosSelecionados });
+      const respostaPontos = await consultarApi(API_BASE + "/pontos-retirada.json", { cache: "no-store" });
+      if (!respostaPontos.ok) throw new Error("Não foi possível reconfirmar o ponto escolhido.");
+      const comunsNovos = pontosComuns(await respostaPontos.json(), produtoresNovos);
+      if (!comunsNovos.some(p => String(p.id) === pontoId)) throw new Error("O ponto escolhido deixou de atender o pedido.");
+      const produtoresFinais = produtoresNovos.map(p => ({ ...p, pontosRetirada: comunsNovos.filter(x => !entrega(x)) }));
+      const validacaoFinal = validarPedido({ itens: itensConferidos, produtores: produtoresFinais, modalidade, endereco, pontosSelecionados });
       if (!validacaoFinal.valido) throw new Error(validacaoFinal.erros.join(" "));
       const numeroPedido =
         gerarNumeroPedido();
@@ -691,7 +521,7 @@ function CheckoutCliente({
 
       const detalhesRetirada =
         modalidade === "retirada"
-          ? produtores.map((produtor) => {
+          ? produtoresValidacao.map((produtor) => {
 
               const pontoSelecionado =
                 pontosSelecionados[produtor.id];
@@ -729,11 +559,14 @@ function CheckoutCliente({
 
         clienteId: cliente.id,
 
-        clienteNome: cliente.nome,
+        clienteNome: nomeComprador.trim(),
+        ponto: pontoEscolhido,
+        comprador: { nome: nomeComprador.trim(), telefone: telefoneComprador.replace(/\D/g, ""), },
 
         cliente: {
           id: cliente.id,
-          nome: cliente.nome,
+          nome: nomeComprador.trim(),
+          telefone: telefoneComprador.replace(/\D/g, ""),
         },
 
         /* INFORMACOES DO PEDIDO */
@@ -881,6 +714,7 @@ function CheckoutCliente({
       for (const chave of [CHAVES_STORAGE.PRODUTOS, CHAVE_PEDIDOS]) {
         window.dispatchEvent(new CustomEvent(EVENTO_DADOS, { detail: { chave } }));
       }
+      navigate(`/pedido/${encodeURIComponent(pedido.numero)}`, { replace: true });
 
     } catch (error) {
       console.error(
@@ -903,7 +737,7 @@ function CheckoutCliente({
 
   if (pedidoConfirmado) {
     return (
-      <main className="checkout-pagina">
+      <section className="checkout-pagina" id="finalizar-pedido">
 
         <section className="pedido-confirmado">
 
@@ -1039,7 +873,7 @@ function CheckoutCliente({
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -1049,7 +883,7 @@ function CheckoutCliente({
 
   if (itens.length === 0) {
     return (
-      <main className="checkout-pagina">
+      <section className="checkout-pagina" id="finalizar-pedido">
 
         <section className="checkout-vazio">
 
@@ -1075,7 +909,7 @@ function CheckoutCliente({
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -1085,7 +919,7 @@ function CheckoutCliente({
 
   if (carregando || (!erro && !dadosProntos)) {
     return (
-      <main className="checkout-pagina">
+      <section className="checkout-pagina" id="finalizar-pedido">
 
         <section
           className="checkout-carregando"
@@ -1098,7 +932,7 @@ function CheckoutCliente({
           </p>
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -1108,7 +942,7 @@ function CheckoutCliente({
 
   if (erro) {
     return (
-      <main className="checkout-pagina">
+      <section className="checkout-pagina" id="finalizar-pedido">
 
         <section
           className="checkout-erro"
@@ -1132,7 +966,7 @@ function CheckoutCliente({
           </Link>
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -1141,7 +975,7 @@ function CheckoutCliente({
      ======================================== */
 
   return (
-    <main className="checkout-pagina">
+    <section className="checkout-pagina" id="finalizar-pedido">
 
       <header className="checkout-cabecalho">
 
@@ -1152,7 +986,7 @@ function CheckoutCliente({
           ← Voltar ao carrinho
         </Link>
 
-        <h1>Finalizar pedido</h1>
+        {integrado ? <h2>Finalizar pedido</h2> : <h1>Finalizar pedido</h1>}
 
         <p>
           Confira seus produtos e escolha
@@ -1176,79 +1010,19 @@ function CheckoutCliente({
 
           <section className="checkout-minimos">
 
-            <h2>👤 Identificação do cliente</h2>
-
-            <div
-              className="checkout-produtor produtor-valido"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "16px",
-              }}
-            >
-
-              <div
-                style={{
-                  width: "56px",
-                  height: "56px",
-                  borderRadius: "50%",
-                  background: "#194b32",
-                  color: "#ffffff",
-                  display: "grid",
-                  placeItems: "center",
-                  fontSize: "1.5rem",
-                  fontWeight: 700,
-                  flexShrink: 0,
-                }}
-              >
-                {cliente.nome
-                  ?.trim()
-                  .charAt(0)
-                  .toUpperCase() || "C"}
-              </div>
-
-              <div
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  overflowWrap: "anywhere",
-                }}
-              >
-                <h3>{cliente.nome}</h3>
-
-                <p>{cliente.email}</p>
-
-                {cliente.telefone && (
-                  <p>
-                    Telefone: {cliente.telefone}
-                  </p>
-                )}
-
-                <span>
-                  ✓ Cliente identificado
-                </span>
-              </div>
-
-              <Link
-                to="/perfil"
-                className="checkout-voltar"
-              >
-                Minha conta →
-              </Link>
-
+            <h2>Dados do comprador</h2>
+            <div className="campo-endereco">
+              <label htmlFor="nome-comprador">Nome do comprador *</label>
+              <input id="nome-comprador" name="nome" autoComplete="name" required value={nomeComprador} onChange={e => setNomeComprador(e.target.value)} />
             </div>
-
+            <div className="campo-endereco">
+              <label htmlFor="telefone-comprador">Telefone *</label>
+              <input id="telefone-comprador" name="telefone" type="tel" autoComplete="tel" required minLength={10} value={telefoneComprador} onChange={e => setTelefoneComprador(e.target.value)} />
+            </div>
+            {cliente.id === "visitante-local" && <p>Compra como visitante. <Link to="/login">Entrar na conta</Link> é opcional.</p>}
           </section>
 
-          {/* MODALIDADE DE ENTREGA */}
-
-          <ModalidadeEntrega
-            modalidade={modalidade}
-            onChange={setModalidade}
-            entregaDisponivel={entregaDisponivel}
-            retiradaDisponivel={retiradaDisponivel}
-          />
+          <PontosRetirada pontos={comuns} escolhido={pontoEscolhido} onChange={setPontoId} consulta={consultaPontos} />
 
           {/* ==================================
              ENDERECOS CADASTRADOS
@@ -1450,15 +1224,7 @@ function CheckoutCliente({
             </>
           )}
 
-          {/* PONTOS DE RETIRADA */}
 
-          {modalidade === "retirada" && (
-            <PontosRetirada
-              produtores={produtores}
-              selecionados={pontosSelecionados}
-              onChange={setPontosSelecionados}
-            />
-          )}
 
           {/* ==================================
              PEDIDOS MINIMOS
@@ -1533,7 +1299,7 @@ function CheckoutCliente({
               overflowWrap: "anywhere",
             }}
           >
-            👤 Cliente: {cliente.nome}
+            👤 Cliente: {nomeComprador || "Não informado"}
           </div>
 
           <div className="checkout-resumo-itens">
@@ -1685,7 +1451,7 @@ function CheckoutCliente({
                   </li>
                 )}
 
-                {validacao.erros.map(
+                {[...new Set([...faltasComprador, ...validacao.erros])].map(
                   (mensagem) => (
                     <li key={mensagem}>
                       {mensagem}
@@ -1733,8 +1499,8 @@ function CheckoutCliente({
             {finalizando
               ? "Registrando pedido..."
               : podeFinalizar
-                ? "Confirmar pedido"
-                : "Resolva as pendências"}
+                ? "Finalizar pedido"
+                : "Finalizar pedido — pendências"}
 
           </button>
 
@@ -1753,7 +1519,7 @@ function CheckoutCliente({
 
       </form>
 
-    </main>
+    </section>
   );
 }
 

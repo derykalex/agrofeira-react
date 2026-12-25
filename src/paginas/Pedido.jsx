@@ -202,61 +202,12 @@ export default function Pedido() {
     autenticado,
   } = useCliente();
 
-  /* VERIFICAR AUTENTICACAO */
-
-  if (!autenticado || !cliente?.id) {
-    return (
-      <main className="pagina-pedido">
-
-        <section className="pedidos-vazio">
-
-          <div className="icone-pedidos">
-            👤
-          </div>
-
-          <h1>Acesse sua conta</h1>
-
-          <p>
-            Entre na sua conta AgroFeira
-            para consultar os detalhes
-            dos seus pedidos.
-          </p>
-
-          <Link
-            to="/login"
-            state={{ destino: "/pedidos" }}
-            className="botao"
-          >
-            Entrar na minha conta
-          </Link>
-
-          <Link
-            to="/cadastro"
-            state={{ destino: "/pedidos" }}
-            className="pedidos-voltar"
-          >
-            Criar uma conta
-          </Link>
-
-          <Link
-            to="/catalogo"
-            className="pedidos-voltar"
-          >
-            Explorar catálogo
-          </Link>
-
-        </section>
-
-      </main>
-    );
-  }
-
-  /* ISOLAR ESTADO POR CLIENTE E PEDIDO */
+  const comprador = autenticado && cliente?.id ? cliente : { id: "visitante-local", nome: "Visitante", email: "" };
 
   return (
     <DetalhePedidoCliente
-      key={`${cliente.id}-${numero}`}
-      cliente={cliente}
+      key={`${comprador.id}-${numero}`}
+      cliente={comprador}
       numero={numero}
     />
   );
@@ -523,7 +474,7 @@ function DetalhePedidoCliente({
 
   if (carregando) {
     return (
-      <main className="pagina-pedido">
+      <section className="pagina-pedido">
 
         <section
           className="pedidos-carregando"
@@ -539,7 +490,7 @@ function DetalhePedidoCliente({
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -549,7 +500,7 @@ function DetalhePedidoCliente({
 
   if (erro) {
     return (
-      <main className="pagina-pedido">
+      <section className="pagina-pedido">
 
         <section
           className="pedidos-erro"
@@ -581,7 +532,7 @@ function DetalhePedidoCliente({
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -591,7 +542,7 @@ function DetalhePedidoCliente({
 
   if (!pedidoAutorizado) {
     return (
-      <main className="pagina-pedido">
+      <section className="pagina-pedido">
 
         <section className="pedidos-vazio">
 
@@ -634,7 +585,7 @@ function DetalhePedidoCliente({
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -676,7 +627,7 @@ function DetalhePedidoCliente({
      ======================================== */
 
   return (
-    <main className="pagina-pedido">
+    <section className="pagina-pedido">
 
       {/* CABECALHO */}
 
@@ -1415,7 +1366,7 @@ function DetalhePedidoCliente({
 
       </footer>
 
-    </main>
+    </section>
   );
 }
 

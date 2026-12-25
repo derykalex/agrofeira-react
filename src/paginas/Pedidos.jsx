@@ -123,61 +123,12 @@ export default function Pedidos() {
     autenticado,
   } = useCliente();
 
-  /* SOLICITAR LOGIN */
-
-  if (!autenticado || !cliente?.id) {
-    return (
-      <main className="pagina-pedidos">
-
-        <section className="pedidos-vazio">
-
-          <div className="icone-pedidos">
-            👤
-          </div>
-
-          <h1>Acesse sua conta</h1>
-
-          <p>
-            Entre na sua conta AgroFeira
-            para consultar seu histórico
-            individual de pedidos.
-          </p>
-
-          <Link
-            to="/login"
-            state={{ destino: "/pedidos" }}
-            className="botao"
-          >
-            Entrar na minha conta
-          </Link>
-
-          <Link
-            to="/cadastro"
-            state={{ destino: "/pedidos" }}
-            className="pedidos-voltar"
-          >
-            Criar uma conta
-          </Link>
-
-          <Link
-            to="/"
-            className="pedidos-voltar"
-          >
-            ← Voltar ao início
-          </Link>
-
-        </section>
-
-      </main>
-    );
-  }
-
-  /* HISTORICO SEPARADO POR CLIENTE */
+  const comprador = autenticado && cliente?.id ? cliente : { id: "visitante-local", nome: "Visitante", email: "" };
 
   return (
     <HistoricoCliente
-      key={cliente.id}
-      cliente={cliente}
+      key={comprador.id}
+      cliente={comprador}
     />
   );
 }
@@ -443,7 +394,7 @@ function HistoricoCliente({ cliente }) {
 
   if (carregando) {
     return (
-      <main className="pagina-pedidos">
+      <section className="pagina-pedidos">
 
         <section
           className="pedidos-carregando"
@@ -459,7 +410,7 @@ function HistoricoCliente({ cliente }) {
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -469,7 +420,7 @@ function HistoricoCliente({ cliente }) {
 
   if (erro) {
     return (
-      <main className="pagina-pedidos">
+      <section className="pagina-pedidos">
 
         <section
           className="pedidos-erro"
@@ -494,7 +445,7 @@ function HistoricoCliente({ cliente }) {
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -504,7 +455,7 @@ function HistoricoCliente({ cliente }) {
 
   if (pedidos.length === 0) {
     return (
-      <main className="pagina-pedidos">
+      <section className="pagina-pedidos">
 
         <section className="pedidos-vazio">
 
@@ -561,7 +512,7 @@ function HistoricoCliente({ cliente }) {
 
         </section>
 
-      </main>
+      </section>
     );
   }
 
@@ -570,7 +521,7 @@ function HistoricoCliente({ cliente }) {
      ======================================== */
 
   return (
-    <main className="pagina-pedidos">
+    <section className="pagina-pedidos">
 
       {/* CABECALHO */}
 
@@ -928,7 +879,7 @@ function HistoricoCliente({ cliente }) {
 
       </div>
 
-    </main>
+    </section>
   );
 }
 

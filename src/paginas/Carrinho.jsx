@@ -1,5 +1,6 @@
 
 import { Link } from "react-router";
+import Checkout from "./Checkout.jsx";
 import useCarrinho from "../hooks/useCarrinho.js";
 import useApi from "../hooks/useApi.js";
 import { API_BASE, formatarPreco } from "../api.js";
@@ -237,19 +238,14 @@ export default function Carrinho() {
           </div>
 
           <p className="aviso-carrinho">
-            Escolha entre entrega domiciliar
-            ou retirada presencial na próxima
-            etapa.
+            Escolha o ponto de recebimento e informe seus dados no formulário abaixo.
           </p>
 
           {/* NOVO BOTAO DE CHECKOUT */}
 
-          <Link
-            to="/checkout"
-            className="botao botao-continuar-pedido"
-          >
-            Continuar pedido →
-          </Link>
+          <button type="button" className="botao botao-continuar-pedido" onClick={() => document.getElementById("finalizar-pedido")?.scrollIntoView({ block: "start" })}>
+            Continuar pedido ↓
+          </button>
 
           {/* CONTINUAR COMPRANDO */}
 
@@ -282,6 +278,7 @@ export default function Carrinho() {
 
       </div>
 
+      <Checkout integrado />
     </section>
   );
 }
