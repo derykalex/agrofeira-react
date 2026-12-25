@@ -405,3 +405,7 @@
     min-height: 44px;
   }
 }
+
+@layer componentes {
+  .previsao-feira { margin-top: var(--espaco-3); }
+}
