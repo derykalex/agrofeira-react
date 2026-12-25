@@ -187,10 +187,10 @@ export function validarProdutos(itens = []) {
 
     } else if (
       Number.isFinite(quantidade) &&
-      Math.abs(
-        quantidade / passo -
-        Math.round(quantidade / passo)
-      ) > 0.000001
+      ((!produto.unidadeDetalhe?.fracionavel && !Number.isInteger(quantidade)) || Math.abs(
+        quantidade * 10 -
+        Math.round(quantidade * 10)
+      ) > 0.000001)
     ) {
 
       erros.push(

@@ -334,6 +334,7 @@ function DetalheProduto({
 
     : 1;
 
+  const minimoQuantidade = produto.unidadeDetalhe?.fracionavel ? 0.1 : 1;
   const estoqueOriginal = Number(
 
     produto.estoque
@@ -404,7 +405,7 @@ function DetalheProduto({
 
   const [quantidade, setQuantidade] =
 
-    useState(String(passo));
+    useState(String(Math.min(passo, estoque || passo)));
 
   const [mensagem, setMensagem] =
 
@@ -460,7 +461,7 @@ function DetalheProduto({
 
   const limiteAtingido =
 
-    disponivel + 0.000001 < passo;
+    disponivel + 0.000001 < minimoQuantidade;
 
   const bloquearFormulario =
 
@@ -476,7 +477,7 @@ function DetalheProduto({
 
     Number.isFinite(quantidadeNumerica) &&
 
-    quantidadeNumerica >= passo &&
+    quantidadeNumerica >= minimoQuantidade &&
 
     quantidadeNumerica <= disponivel + 0.000001 &&
 
@@ -490,9 +491,9 @@ function DetalheProduto({
 
     Math.abs(
 
-      quantidadeNumerica / passo -
+      quantidadeNumerica * 10 -
 
-      Math.round(quantidadeNumerica / passo)
+      Math.round(quantidadeNumerica * 10)
 
     ) <= 0.000001;
 
@@ -543,7 +544,7 @@ function DetalheProduto({
 
     if (
 
-      nova >= passo &&
+      nova >= minimoQuantidade &&
 
       nova <= disponivel + 0.000001
 
@@ -576,7 +577,7 @@ function DetalheProduto({
 
     const q = Number(quantidade);
 
-    if (!Number.isFinite(q) || q < passo) {
+    if (!Number.isFinite(q) || q < minimoQuantidade) {
 
       informar("Informe uma quantidade válida.");
 
@@ -615,7 +616,7 @@ function DetalheProduto({
 
       Math.abs(
 
-        q / passo - Math.round(q / passo)
+        q * 10 - Math.round(q * 10)
 
       ) > 0.000001
 
@@ -623,7 +624,7 @@ function DetalheProduto({
 
       informar(
 
-        `Utilize quantidades múltiplas de ${formatarQuantidade(passo)}.`
+        "Informe uma quantidade com no máximo uma casa decimal."
 
       );
 
@@ -1106,6 +1107,7 @@ function DetalheProduto({
           <form
 
             className="form-compra"
+            noValidate
 
             onSubmit={adicionar}
 
@@ -1133,7 +1135,7 @@ function DetalheProduto({
 
                   bloquearFormulario ||
 
-                  quantidadeNumerica <= passo
+                  quantidadeNumerica - passo < minimoQuantidade
 
                 }
 
@@ -1157,7 +1159,7 @@ function DetalheProduto({
 
                 type="number"
 
-                min={passo}
+                min={minimoQuantidade}
 
                 max={disponivel}
 
@@ -1245,9 +1247,7 @@ function DetalheProduto({
 
               disabled={
 
-                bloquearFormulario ||
-
-                !quantidadeValida
+                bloquearFormulario
 
               }
 

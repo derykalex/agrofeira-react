@@ -3,22 +3,15 @@ export const estadoInicial = {
   itens: [],
 };
 
+// O passo controla as setas; a regra de venda é inteiro ou uma casa decimal.
 export function quantidadeValida(produto, quantidade) {
-  const passo = Number(
-    produto.unidadeDetalhe?.passo ?? 1
-  );
-
   const q = Number(quantidade);
-
-  return (
-    Number.isFinite(q) &&
-    passo > 0 &&
-    q >= passo &&
-    q <= Number(produto.estoque) &&
-    (produto.unidadeDetalhe?.fracionavel ||
-      Number.isInteger(q)) &&
-    Math.abs(q / passo - Math.round(q / passo)) < 0.000001
-  );
+  const estoque = Number(produto?.estoque);
+  return Number.isFinite(q) && q > 0 && Number.isFinite(estoque) &&
+    q <= estoque + 0.000001 &&
+    (produto.unidadeDetalhe?.fracionavel
+      ? Math.abs(q * 10 - Math.round(q * 10)) < 0.000001
+      : Number.isInteger(q));
 }
 
 export default function carrinhoReducer(estado, acao) {
@@ -34,10 +27,10 @@ export default function carrinhoReducer(estado, acao) {
         (
           Number(quantidade) +
           (existente?.quantidade ?? 0)
-        ).toFixed(6)
+        ).toFixed(1)
       );
 
-      if (!quantidadeValida(produto, novaQuantidade)) {
+      if (!quantidadeValida(produto, quantidade) || !quantidadeValida(produto, novaQuantidade)) {
         return estado;
       }
 
@@ -47,7 +40,7 @@ export default function carrinhoReducer(estado, acao) {
           itens: estado.itens.map((item) =>
             item.produto.id === produto.id
               ? {
-                  produto,
+                  produto: { ...produto, precoCentavos: item.produto.precoCentavos },
                   quantidade: novaQuantidade,
                 }
               : item

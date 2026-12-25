@@ -46,7 +46,7 @@ function mesmoId(a, b) {
 }
 
 function arredondar(valor) {
-  return Number(Number(valor).toFixed(6));
+  return Math.round(Number(valor) * 10) / 10;
 }
 
 function produtoDisponivel(produto) {
@@ -75,40 +75,7 @@ function produtoDisponivel(produto) {
 }
 
 function validarQuantidade(produto, quantidade) {
-
-  const q = Number(quantidade);
-
-  const passo = Number(
-    produto?.unidadeDetalhe?.passo ?? 1
-  );
-
-  if (
-    !produtoDisponivel(produto) ||
-    !Number.isFinite(q) ||
-    !Number.isFinite(passo) ||
-    passo <= 0 ||
-    q < passo ||
-    q > Number(produto.estoque) + TOLERANCIA
-  ) {
-    return false;
-  }
-
-  if (
-    !produto.unidadeDetalhe?.fracionavel &&
-    !Number.isInteger(q)
-  ) {
-    return false;
-  }
-
-  if (
-    Math.abs(
-      q / passo - Math.round(q / passo)
-    ) > TOLERANCIA
-  ) {
-    return false;
-  }
-
-  return quantidadeValida(produto, q);
+  return produtoDisponivel(produto) && quantidadeValida(produto, quantidade);
 }
 
 /* ==========================================
@@ -313,6 +280,7 @@ export default function CarrinhoProvider({
       ...produto,
 
       id: existente?.produto.id ?? produto.id,
+      precoCentavos: existente?.produto.precoCentavos ?? produto.precoCentavos,
 
     };
 
@@ -637,7 +605,7 @@ export default function CarrinhoProvider({
 
                     `${formatarPreco(item.produto.precoCentavos)} ` +
 
-                    `para ${formatarPreco(produto.precoCentavos)}.`,
+                    `para ${formatarPreco(produto.precoCentavos)} no catálogo. Seu preço original foi preservado.`,
 
                 });
               }
@@ -720,7 +688,7 @@ export default function CarrinhoProvider({
 
                   ...item,
 
-                  produto,
+                  produto: { ...produto, precoCentavos: item.produto.precoCentavos },
 
                 },
 

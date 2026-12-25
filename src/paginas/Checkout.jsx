@@ -135,7 +135,6 @@ function salvarPedido(pedido) {
     if (!produto || produto.ativo === false || produto.disponivel === false ||
         !produtoresLocais.some(p => String(p.id) === String(produto.produtorId) && p.ativo !== false) ||
         String(produto.produtorId) !== String(item.produtorId) ||
-        Number(produto.precoCentavos) !== Number(item.precoCentavos) ||
         !Number.isFinite(quantidade) || quantidade <= 0 ||
         !Number.isFinite(Number(produto.estoque)) || Number(produto.estoque) < quantidade) {
       throw new Error("Preço, estoque ou disponibilidade mudou. Atualize o carrinho.");
