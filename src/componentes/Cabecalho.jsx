@@ -15,11 +15,13 @@ import {
   useLocation,
 } from "react-router";
 
+import useTema from "../hooks/useTema.js";
 import useCarrinho from "../hooks/useCarrinho.js";
 import useCliente from "../hooks/useCliente.js";
 import useProdutor from "../hooks/useProdutor.js";
 
 export default function Cabecalho() {
+  const { tema, alternarTema } = useTema();
 
   /* CONTEXTO DO CARRINHO */
 
@@ -326,6 +328,10 @@ export default function Cabecalho() {
         </p>
 
       </div>
+
+      <button type="button" className="botao-tema" onClick={alternarTema} aria-pressed={tema === "escuro"}>
+        {tema === "escuro" ? "☀ Tema claro" : "☾ Tema escuro"}
+      </button>
 
       {/* MENU MOBILE */}
 

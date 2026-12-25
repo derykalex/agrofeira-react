@@ -392,3 +392,16 @@
 }
 
 /* FIM DO ARQUIVO INDEX.CSS */
+
+@layer componentes {
+  .botao-tema {
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: var(--espaco-1) var(--espaco-2);
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 44px;
+  }
+}

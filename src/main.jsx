@@ -32,6 +32,7 @@ import "./produtor.css";
    ========================================== */
 
 import App from "./App.jsx";
+import TemaProvider from "./contextos/TemaProvider.jsx";
 
 /* ==========================================
    GERENCIADORES DE CONTEXTO
@@ -63,7 +64,7 @@ createRoot(
 
           <CarrinhoProvider>
 
-            <App />
+            <TemaProvider><App /></TemaProvider>
 
           </CarrinhoProvider>
 
