@@ -1,0 +1,2168 @@
+
+/* ==========================================
+   AGROFEIRA REACT
+   AREA DO CLIENTE E CABECALHO
+   VERSAO CONSOLIDADA - ETAPA 11.11.2
+   Arquivo: src/cliente.css
+   ========================================== */
+
+@layer componentes {
+
+  /* ========================================
+     01. VARIAVEIS E CONFIGURACOES GERAIS
+     ======================================== */
+
+  .pagina-cliente,
+  .cabecalho {
+    --cliente-verde: #194b32;
+    --cliente-verde-medio: #397b45;
+    --cliente-verde-claro: #b9dba3;
+    --cliente-fundo: #f2f5ec;
+    --cliente-superficie: #ffffff;
+    --cliente-terra: #96724c;
+    --cliente-texto: #25372b;
+    --cliente-texto-suave: #68776b;
+    --cliente-borda: #dce4d9;
+    --cliente-erro: #b83232;
+    --cliente-alerta: #95621e;
+    --cliente-sombra: 0 6px 24px #194b3210;
+    --cliente-raio: 16px;
+  }
+
+  .pagina-cliente {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 65vh;
+    margin: 0 auto;
+    padding: 32px 24px;
+    color: var(--cliente-texto);
+    line-height: 1.6;
+  }
+
+  .pagina-cliente *,
+  .cabecalho * {
+    box-sizing: border-box;
+  }
+
+  .pagina-cliente h1,
+  .pagina-cliente h2,
+  .pagina-cliente h3,
+  .pagina-cliente h4 {
+    color: var(--cliente-verde);
+    line-height: 1.3;
+    margin-top: 0;
+  }
+
+  .pagina-cliente h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 12px;
+  }
+
+  .pagina-cliente h2 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  .pagina-cliente p {
+    margin: 0 0 10px;
+  }
+
+  .pagina-cliente a {
+    color: var(--cliente-verde);
+  }
+
+  .pagina-cliente button,
+  .pagina-cliente input,
+  .pagina-cliente select,
+  .pagina-cliente textarea {
+    font: inherit;
+  }
+
+  /* ========================================
+     02. NAVEGACAO E ELEMENTOS COMUNS
+     ======================================== */
+
+  .cliente-navegacao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .cliente-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cliente-verde);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cliente-voltar:hover {
+    text-decoration: underline;
+  }
+
+  .cliente-etiqueta,
+  .perfil-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    background: #e3efdc;
+    color: var(--cliente-verde);
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .pagina-cliente .cliente-botao-primario,
+  .pagina-cliente .cliente-botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+  }
+
+  .pagina-cliente .cliente-botao-primario {
+    background: var(--cliente-verde);
+    color: #ffffff;
+    border: 1px solid var(--cliente-verde);
+  }
+
+  .pagina-cliente .cliente-botao-primario:hover {
+    background: var(--cliente-verde-medio);
+    transform: translateY(-1px);
+  }
+
+  .pagina-cliente .cliente-botao-secundario {
+    background: #ffffff;
+    color: var(--cliente-verde);
+    border: 1px solid var(--cliente-borda);
+  }
+
+  .pagina-cliente .cliente-botao-secundario:hover {
+    background: #eaf4e7;
+  }
+
+  .pagina-cliente button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ========================================
+     03. LOGIN E CADASTRO
+     ======================================== */
+
+  .cliente-autenticacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--cliente-borda);
+    border-radius: 24px;
+    box-shadow: var(--cliente-sombra);
+    overflow: hidden;
+  }
+
+  .cliente-apresentacao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    min-height: 600px;
+    padding: 48px;
+    background:
+      radial-gradient(
+        circle at 90% 10%,
+        #ffffff18,
+        transparent 35%
+      ),
+      linear-gradient(
+        145deg,
+        #194b32,
+        #397b45
+      );
+    color: #ffffff;
+  }
+
+  .cliente-apresentacao h1,
+  .cliente-apresentacao h2,
+  .cliente-apresentacao h3 {
+    color: #ffffff;
+  }
+
+  .cliente-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.6rem;
+    font-weight: 750;
+  }
+
+  .cliente-marca-icone {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    background: #ffffff20;
+    border-radius: 16px;
+    font-size: 2rem;
+  }
+
+  .cliente-apresentacao-texto h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-bottom: 18px;
+  }
+
+  .cliente-apresentacao-texto p {
+    color: #e0ecdc;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .cliente-apresentacao .cliente-etiqueta {
+    background: #ffffff20;
+    color: #ffffff;
+  }
+
+  .cliente-beneficios {
+    display: grid;
+    gap: 14px;
+  }
+
+  .cliente-beneficio {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+  }
+
+  .cliente-beneficio > span {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .cliente-beneficio h3 {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+  }
+
+  .cliente-beneficio p {
+    color: #e0ecdc;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .cliente-localizacao {
+    color: #dcebdd;
+    font-size: 0.85rem;
+  }
+
+  .cliente-painel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 42px;
+    min-width: 0;
+  }
+
+  .cliente-formulario-cabecalho {
+    margin-bottom: 24px;
+  }
+
+  .cliente-formulario-cabecalho h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .cliente-formulario-cabecalho p {
+    color: var(--cliente-texto-suave);
+    font-size: 0.95rem;
+  }
+
+  .cliente-avatar {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 18px;
+    background: #eaf4e7;
+    color: var(--cliente-verde);
+    border: 1px solid var(--cliente-borda);
+    border-radius: 20px;
+    font-size: 2rem;
+  }
+
+  /* ========================================
+     04. FORMULARIOS
+     ======================================== */
+
+  .cliente-formulario {
+    display: grid;
+    gap: 18px;
+  }
+
+  .cliente-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--cliente-texto);
+  }
+
+  .cliente-campo label {
+    font-size: 0.88rem;
+    font-weight: 650;
+  }
+
+  .cliente-campo small {
+    color: var(--cliente-texto-suave);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  .cliente-campo input:not([type="checkbox"]),
+  .cliente-campo select,
+  .cliente-campo textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: var(--cliente-texto);
+    border: 1px solid var(--cliente-borda);
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.92rem;
+    transition: border 0.2s ease,
+                box-shadow 0.2s ease;
+  }
+
+  .cliente-campo input:focus,
+  .cliente-campo select:focus,
+  .cliente-campo textarea:focus {
+    border-color: var(--cliente-verde-medio);
+    box-shadow: 0 0 0 3px #397b4518;
+  }
+
+  .cliente-campo input::placeholder {
+    color: #929e94;
+  }
+
+  .cliente-input-icone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .cliente-input-icone > span {
+    position: absolute;
+    left: 14px;
+    z-index: 1;
+    pointer-events: none;
+    font-size: 1rem;
+  }
+
+  .cliente-input-icone input {
+    padding-left: 42px !important;
+  }
+
+  .cliente-campo .cliente-erro-campo {
+    color: var(--cliente-erro);
+    font-size: 0.78rem;
+  }
+
+  .cliente-termos {
+    padding: 14px;
+    background: #f5f8f2;
+    border: 1px solid var(--cliente-borda);
+    border-radius: 10px;
+  }
+
+  .cliente-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .cliente-checkbox input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: var(--cliente-verde);
+  }
+
+  .cliente-campos-obrigatorios {
+    color: var(--cliente-texto-suave);
+    font-size: 0.78rem;
+  }
+
+  .cliente-formulario > .cliente-botao-primario {
+    width: 100%;
+  }
+
+  .cliente-separador {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 24px 0;
+    color: var(--cliente-texto-suave);
+    font-size: 0.82rem;
+  }
+
+  .cliente-separador::before,
+  .cliente-separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--cliente-borda);
+  }
+
+  .cliente-novo-cadastro {
+    display: grid;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .cliente-novo-cadastro p {
+    font-size: 0.9rem;
+  }
+
+  .cliente-acesso-catalogo {
+    display: block;
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* ========================================
+     05. MENSAGENS E AVISOS
+     ======================================== */
+
+  .cliente-mensagem {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cliente-erro {
+    background: #fff0f0;
+    color: #a52b2b;
+    border-color: #efcaca;
+  }
+
+  .cliente-sucesso {
+    background: #e8f5e5;
+    color: #286536;
+    border-color: #bcdcb5;
+  }
+
+  .cliente-alerta {
+    background: #fff7e7;
+    color: #95621e;
+    border-color: #ead5aa;
+  }
+
+  .cliente-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    background: #fff9ed;
+    color: #785c30;
+    border: 1px solid #eadcc1;
+    border-radius: 12px;
+    font-size: 0.82rem;
+  }
+
+  .cliente-aviso > span {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+  }
+
+  .cliente-aviso strong {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .cliente-aviso p {
+    margin: 0;
+  }
+
+  .cliente-rodape {
+    padding: 28px 16px;
+    margin-top: 32px;
+    border-top: 1px solid var(--cliente-borda);
+    color: var(--cliente-texto-suave);
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  .cliente-rodape strong {
+    color: var(--cliente-verde);
+  }
+
+  .cliente-rodape small {
+    font-size: 0.75rem;
+  }
+
+  /* ========================================
+     06. PERFIL DO CLIENTE
+     ======================================== */
+
+  .perfil-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 32px;
+    margin-bottom: 24px;
+    background: linear-gradient(
+      135deg,
+      #194b32,
+      #397b45
+    );
+    color: #ffffff;
+    border-radius: 20px;
+    box-shadow: var(--cliente-sombra);
+  }
+
+  .perfil-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  .perfil-avatar {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    background: #ffffff20;
+    color: #ffffff;
+    border: 2px solid #ffffff55;
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: 750;
+  }
+
+  .perfil-saudacao {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .perfil-saudacao h1 {
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .perfil-saudacao p,
+  .perfil-saudacao small {
+    color: #dcebdd;
+  }
+
+  .perfil-cabecalho .perfil-etiqueta {
+    background: #ffffff20;
+    color: #ffffff;
+  }
+
+  .perfil-status {
+    padding: 8px 14px;
+    background: #ffffff20;
+    color: #ffffff;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    font-size: 0.8rem;
+  }
+
+  /* INDICADORES */
+
+  .perfil-indicadores,
+  .enderecos-indicadores,
+  .favoritos-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+
+  .enderecos-indicadores,
+  .favoritos-indicadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .perfil-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    color: var(--cliente-texto);
+    border: 1px solid var(--cliente-borda);
+    border-radius: var(--cliente-raio);
+    box-shadow: var(--cliente-sombra);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  a.perfil-indicador:hover {
+    transform: translateY(-3px);
+    border-color: var(--cliente-verde-medio);
+  }
+
+  .perfil-indicador-icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+    background: #eaf4e7;
+    border-radius: 12px;
+    font-size: 1.4rem;
+  }
+
+  .perfil-indicador > span:not(.perfil-indicador-icone) {
+    color: var(--cliente-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  .perfil-indicador strong {
+    color: var(--cliente-verde);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .perfil-indicador small {
+    color: var(--cliente-texto-suave);
+    font-size: 0.75rem;
+  }
+
+  /* LAYOUT DO PERFIL */
+
+  .perfil-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .perfil-conteudo,
+  .perfil-lateral {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .perfil-secao {
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid var(--cliente-borda);
+    border-radius: var(--cliente-raio);
+    box-shadow: var(--cliente-sombra);
+    min-width: 0;
+  }
+
+  .perfil-secao-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .perfil-secao-cabecalho h2 {
+    margin-bottom: 6px;
+  }
+
+  .perfil-secao-cabecalho p {
+    color: var(--cliente-texto-suave);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .perfil-botao-editar,
+  .perfil-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 13px;
+    background: #eaf4e7;
+    color: var(--cliente-verde);
+    border: 1px solid var(--cliente-borda);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .perfil-botao-editar:hover,
+  .perfil-link:hover {
+    background: #dcebd4;
+  }
+
+  .perfil-dados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .perfil-dado {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: #f5f8f2;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .perfil-dado span {
+    color: var(--cliente-texto-suave);
+    font-size: 0.8rem;
+  }
+
+  .perfil-dado strong {
+    color: var(--cliente-texto);
+    font-size: 0.95rem;
+  }
+
+  .perfil-formulario {
+    padding-top: 8px;
+  }
+
+  .perfil-formulario-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  /* ENDERECO DO PERFIL */
+
+  .perfil-endereco {
+    padding: 20px;
+    background: #f5f8f2;
+    border: 1px solid var(--cliente-borda);
+    border-radius: 12px;
+  }
+
+  .perfil-endereco-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .perfil-endereco-padrao {
+    display: inline-flex;
+    padding: 5px 10px;
+    background: #e0efda;
+    color: #286536;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .perfil-endereco p {
+    font-size: 0.9rem;
+  }
+
+  /* ESTADOS VAZIOS */
+
+  .perfil-estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 36px 20px;
+    background: #f5f8f2;
+    border: 1px dashed #b7cbb2;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .perfil-estado-vazio > span {
+    font-size: 3rem;
+  }
+
+  .perfil-estado-vazio h2,
+  .perfil-estado-vazio h3 {
+    margin: 0;
+  }
+
+  .perfil-estado-vazio p {
+    max-width: 450px;
+    color: var(--cliente-texto-suave);
+    font-size: 0.9rem;
+  }
+
+  /* ULTIMO PEDIDO */
+
+  .perfil-ultimo-pedido {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    background: #f5f8f2;
+    border: 1px solid var(--cliente-borda);
+    border-radius: 12px;
+  }
+
+  .perfil-pedido-legenda {
+    color: var(--cliente-texto-suave);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .perfil-pedido-numero {
+    color: var(--cliente-verde);
+    font-size: 0.95rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .perfil-pedido-informacoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .perfil-pedido-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cliente-borda);
+  }
+
+  .perfil-pedido-total strong {
+    color: var(--cliente-verde);
+    font-size: 1.3rem;
+  }
+
+  /* MENU LATERAL DO PERFIL */
+
+  .perfil-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .perfil-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 12px;
+    color: var(--cliente-texto);
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+
+  .perfil-menu a:hover,
+  .perfil-menu .perfil-menu-ativo {
+    background: #eaf4e7;
+    color: var(--cliente-verde);
+    font-weight: 650;
+  }
+
+  .perfil-comunidade {
+    background: #eaf4e7;
+  }
+
+  .perfil-comunidade > span {
+    font-size: 2rem;
+  }
+
+  .perfil-comunidade p,
+  .perfil-sessao p {
+    color: var(--cliente-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  .perfil-botao-sair {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    background: #fff0f0;
+    color: var(--cliente-erro);
+    border: 1px solid #efcaca;
+    border-radius: 9px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .perfil-botao-sair:hover {
+    background: #fce2e2;
+  }
+
+  .perfil-confirmacao-saida {
+    padding: 16px;
+    margin-top: 14px;
+    background: #fff5f5;
+    border: 1px solid #efcaca;
+    border-radius: 10px;
+  }
+
+  .perfil-aviso {
+    margin-top: 26px;
+  }
+
+  /* ========================================
+     07. GERENCIAMENTO DE ENDERECOS
+     ======================================== */
+
+  .enderecos-cabecalho,
+  .favoritos-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid var(--cliente-borda);
+    border-radius: var(--cliente-raio);
+    box-shadow: var(--cliente-sombra);
+  }
+
+  .enderecos-cabecalho p,
+  .favoritos-cabecalho p {
+    color: var(--cliente-texto-suave);
+    max-width: 700px;
+  }
+
+  .enderecos-cobertura {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    background: #eaf4e7;
+    border: 1px solid #c6ddbe;
+    border-radius: 14px;
+  }
+
+  .enderecos-cobertura > span {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .enderecos-cobertura h2 {
+    font-size: 1.15rem;
+  }
+
+  .enderecos-cobertura p {
+    font-size: 0.9rem;
+  }
+
+  .enderecos-formulario {
+    margin-bottom: 26px;
+  }
+
+  .enderecos-formulario .formulario-endereco {
+    width: 100%;
+  }
+
+  .enderecos-listagem {
+    margin-bottom: 28px;
+  }
+
+  .enderecos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .endereco-cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--cliente-borda);
+    border-radius: var(--cliente-raio);
+    box-shadow: var(--cliente-sombra);
+    min-width: 0;
+  }
+
+  .endereco-cartao-padrao {
+    border: 2px solid var(--cliente-verde-medio);
+  }
+
+  .endereco-cartao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .endereco-cartao-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .endereco-cartao-identificacao h3 {
+    margin: 0;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .endereco-cartao-icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #eaf4e7;
+    border-radius: 12px;
+    font-size: 1.4rem;
+  }
+
+  .endereco-cartao-dados {
+    flex: 1;
+    padding: 16px;
+    background: #f5f8f2;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .endereco-cartao-dados strong {
+    color: var(--cliente-verde);
+  }
+
+  .endereco-cartao-dados p {
+    margin: 5px 0;
+  }
+
+  .endereco-entrega-disponivel,
+  .endereco-entrega-indisponivel {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .endereco-entrega-disponivel {
+    background: #e8f5e5;
+    color: #286536;
+  }
+
+  .endereco-entrega-indisponivel {
+    background: #fff7e7;
+    color: #95621e;
+  }
+
+  .endereco-cartao-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cliente-borda);
+  }
+
+  .endereco-botao-excluir {
+    min-height: 38px;
+    padding: 8px 12px;
+    background: #fff0f0;
+    color: var(--cliente-erro);
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .endereco-botao-excluir:hover {
+    background: #fce2e2;
+  }
+
+  .endereco-confirmacao-exclusao {
+    padding: 16px;
+    background: #fff5f5;
+    color: #a52b2b;
+    border: 1px solid #efcaca;
+    border-radius: 10px;
+  }
+
+  .enderecos-orientacoes,
+  .favoritos-orientacoes {
+    margin-top: 24px;
+  }
+
+  .enderecos-orientacoes ul,
+  .favoritos-orientacoes ul {
+    padding-left: 22px;
+    color: var(--cliente-texto-suave);
+    font-size: 0.9rem;
+  }
+
+  .enderecos-orientacoes li,
+  .favoritos-orientacoes li {
+    margin-bottom: 9px;
+  }
+
+  .enderecos-acoes-finais,
+  .favoritos-acoes-finais {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  /* ========================================
+     08. PRODUTOS FAVORITOS
+     ======================================== */
+
+  .favoritos-vazio {
+    min-height: 260px;
+  }
+
+  .favoritos-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+    gap: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid var(--cliente-borda);
+    border-radius: var(--cliente-raio);
+  }
+
+  .favoritos-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+    font-size: 0.9rem;
+    color: var(--cliente-texto-suave);
+  }
+
+  .favoritos-botao-limpar {
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--cliente-erro);
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .favoritos-botao-limpar:hover {
+    background: #fff0f0;
+  }
+
+  .favoritos-confirmacao {
+    padding: 22px;
+    margin-bottom: 24px;
+    background: #fff5f5;
+    border: 1px solid #efcaca;
+    border-radius: 12px;
+  }
+
+  .favoritos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .favorito-cartao {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid var(--cliente-borda);
+    border-radius: var(--cliente-raio);
+    box-shadow: var(--cliente-sombra);
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+  }
+
+  .favorito-cartao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px #194b3218;
+  }
+
+  .favorito-imagem {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #eaf4e7;
+    overflow: hidden;
+  }
+
+  .favorito-imagem > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .favorito-imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .favorito-cartao:hover .favorito-imagem img {
+    transform: scale(1.04);
+  }
+
+  .favorito-imagem-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    background: #eaf4e7;
+    color: var(--cliente-texto-suave);
+  }
+
+  .favorito-imagem-placeholder > span {
+    font-size: 3rem;
+  }
+
+  .favorito-coracao {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #ffffff;
+    color: #b83232;
+    border: 1px solid #efcaca;
+    border-radius: 50%;
+    box-shadow: 0 3px 12px #00000015;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .favorito-coracao:hover {
+    background: #fff0f0;
+    transform: scale(1.08);
+  }
+
+  .favorito-conteudo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .favorito-etiqueta {
+    align-self: flex-start;
+    padding: 5px 10px;
+    background: #eaf4e7;
+    color: var(--cliente-verde);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .favorito-conteudo h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .favorito-conteudo h2 a {
+    text-decoration: none;
+  }
+
+  .favorito-conteudo h2 a:hover {
+    text-decoration: underline;
+  }
+
+  .favorito-variedade {
+    color: var(--cliente-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  .favorito-produtor {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+
+  .favorito-produtor a {
+    font-weight: 600;
+  }
+
+  .favorito-preco {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  .favorito-preco strong {
+    color: var(--cliente-verde);
+    font-size: 1.6rem;
+  }
+
+  .favorito-preco span {
+    color: var(--cliente-texto-suave);
+    font-size: 0.8rem;
+  }
+
+  .favorito-data,
+  .favorito-aviso-preco {
+    color: var(--cliente-texto-suave);
+    font-size: 0.75rem;
+  }
+
+  .favorito-acoes {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .favorito-botao-remover {
+    min-height: 40px;
+    padding: 10px;
+    background: #ffffff;
+    color: var(--cliente-erro);
+    border: 1px solid #efcaca;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .favorito-botao-remover:hover {
+    background: #fff0f0;
+  }
+
+  /* BOTAO GLOBAL DE FAVORITAR */
+
+  .botao-favoritar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 10px 14px;
+    background: #ffffff;
+    color: #b83232;
+    border: 1px solid #efcaca;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+  }
+
+  .botao-favoritar:hover {
+    background: #fff0f0;
+    transform: scale(1.03);
+  }
+
+  .botao-favoritar.ativo,
+  .botao-favoritar[aria-pressed="true"] {
+    background: #b83232;
+    color: #ffffff;
+    border-color: #b83232;
+  }
+
+  /* ========================================
+     09. CABECALHO E NAVEGACAO
+     ETAPA 11.11.2
+     ======================================== */
+
+  .cabecalho {
+    position: relative;
+    z-index: 50;
+    overflow: visible;
+  }
+
+  .cabecalho .marca-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cabecalho .marca-link:hover {
+    opacity: 0.9;
+  }
+
+  .cabecalho .cabecalho-navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .cabecalho-navegacao > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+  }
+
+  .cabecalho-carrinho,
+  .cabecalho-favoritos {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cabecalho-contador {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* ========================================
+     10. BOTOES DE ACESSO A CONTA
+     ======================================== */
+
+  .cabecalho-acesso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cabecalho .cabecalho-entrar,
+  .cabecalho .cabecalho-cadastrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+  }
+
+  .cabecalho .cabecalho-entrar {
+    background: #ffffff;
+    color: #194b32;
+    border: 1px solid #dce4d9;
+  }
+
+  .cabecalho .cabecalho-entrar:hover,
+  .cabecalho .cabecalho-entrar.active {
+    background: #dcebd4;
+    color: #194b32;
+  }
+
+  .cabecalho .cabecalho-cadastrar {
+    background: #397b45;
+    color: #ffffff;
+    border: 1px solid #b9dba3;
+  }
+
+  .cabecalho .cabecalho-cadastrar:hover,
+  .cabecalho .cabecalho-cadastrar.active {
+    background: #286536;
+    color: #ffffff;
+  }
+
+  /* ========================================
+     11. CONTA E AVATAR
+     ======================================== */
+
+  .cabecalho-conta {
+    position: relative;
+    min-width: 0;
+  }
+
+  .cabecalho-botao-conta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: #ffffff;
+    color: #194b32;
+    border: 1px solid #dce4d9;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease;
+  }
+
+  .cabecalho-botao-conta:hover {
+    background: #eaf4e7;
+    box-shadow: 0 4px 12px #00000015;
+  }
+
+  .cabecalho-botao-conta[aria-expanded="true"] {
+    background: #dcebd4;
+    border-color: #397b45;
+  }
+
+  .cabecalho-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: linear-gradient(
+      135deg,
+      #397b45,
+      #194b32
+    );
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 0.95rem;
+    font-weight: 750;
+  }
+
+  /* ========================================
+     12. MENU SUSPENSO DA CONTA
+     ======================================== */
+
+  .cabecalho-menu-conta {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: 290px;
+    max-width: calc(100vw - 32px);
+    background: #ffffff;
+    color: #25372b;
+    border: 1px solid #dce4d9;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px #194b3233;
+    overflow: hidden;
+    text-align: left;
+    animation: agrofeira-menu-entrada 0.2s ease;
+  }
+
+  @keyframes agrofeira-menu-entrada {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cabecalho-menu-identificacao {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px;
+    background: linear-gradient(
+      135deg,
+      #eaf4e7,
+      #f5f8f2
+    );
+    border-bottom: 1px solid #dce4d9;
+  }
+
+  .cabecalho-menu-identificacao strong {
+    color: #194b32;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cabecalho-menu-identificacao small {
+    color: #68776b;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cabecalho-menu-identificacao > span {
+    align-self: flex-start;
+    padding: 5px 10px;
+    background: #dcebd4;
+    color: #286536;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .cabecalho-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+  }
+
+  .cabecalho .cabecalho-menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 12px;
+    background: transparent;
+    color: #25372b;
+    border: 0;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: left;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+  }
+
+  .cabecalho .cabecalho-menu-links a:hover,
+  .cabecalho .cabecalho-menu-links a.active {
+    background: #eaf4e7;
+    color: #194b32;
+  }
+
+  .cabecalho .cabecalho-menu-links a.active {
+    font-weight: 700;
+  }
+
+  /* ========================================
+     13. ENCERRAMENTO DA SESSAO
+     ======================================== */
+
+  .cabecalho-menu-rodape {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid #dce4d9;
+  }
+
+  .cabecalho-sair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    background: #fff4f4;
+    color: #b83232;
+    border: 1px solid #edcaca;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .cabecalho-sair:hover {
+    background: #fce2e2;
+  }
+
+  .cabecalho-erro {
+    padding: 10px;
+    background: #fff0f0;
+    color: #b83232;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================
+     14. BOTAO DO MENU MOBILE
+     ======================================== */
+
+  .cabecalho-menu-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: #ffffff;
+    color: #194b32;
+    border: 1px solid #dce4d9;
+    border-radius: 9px;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+
+  /* ========================================
+     15. ACESSIBILIDADE
+     ======================================== */
+
+  .pagina-cliente :is(a, button, input, select):focus-visible,
+  .cabecalho :is(a, button):focus-visible,
+  .botao-favoritar:focus-visible {
+    outline: 3px solid #9cc88a;
+    outline-offset: 3px;
+  }
+
+  /* ========================================
+     16. RESPONSIVIDADE - COMPUTADORES
+     ======================================== */
+
+  @media (max-width: 1100px) {
+
+    .cliente-apresentacao {
+      padding: 32px;
+    }
+
+    .cliente-painel {
+      padding: 32px;
+    }
+
+    .perfil-layout {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
+    .favoritos-filtros {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+  }
+
+  @media (max-width: 1000px) {
+
+    .cabecalho .cabecalho-navegacao {
+      gap: 8px;
+    }
+
+    .cabecalho-navegacao > a {
+      font-size: 0.85rem;
+    }
+
+    .cabecalho .cabecalho-entrar,
+    .cabecalho .cabecalho-cadastrar {
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+
+  }
+
+  /* ========================================
+     17. RESPONSIVIDADE - TABLETS
+     ======================================== */
+
+  @media (max-width: 850px) {
+
+    .pagina-cliente {
+      padding: 24px 18px;
+    }
+
+    .cliente-autenticacao {
+      grid-template-columns: 1fr;
+      max-width: 650px;
+    }
+
+    .cliente-apresentacao {
+      min-height: auto;
+      padding: 30px;
+      gap: 18px;
+    }
+
+    .cliente-beneficios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cliente-painel {
+      padding: 30px;
+    }
+
+    .perfil-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .perfil-indicadores {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .favoritos-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+  }
+
+  /* ========================================
+     18. CABECALHO PARA CELULARES
+     ======================================== */
+
+  @media (max-width: 768px) {
+
+    .cabecalho {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 16px;
+    }
+
+    .cabecalho .marca {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .cabecalho .marca-nome {
+      font-size: 1.6rem;
+    }
+
+    .cabecalho .marca p {
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .cabecalho-menu-mobile {
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .cabecalho .cabecalho-navegacao {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+      flex-basis: 100%;
+      padding: 12px 0 0;
+    }
+
+    .cabecalho .cabecalho-navegacao.navegacao-aberta {
+      display: flex;
+      animation: agrofeira-menu-entrada 0.2s ease;
+    }
+
+    .cabecalho-navegacao > a {
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .cabecalho-acesso {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      padding-top: 8px;
+    }
+
+    .cabecalho-conta {
+      width: 100%;
+    }
+
+    .cabecalho-botao-conta {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .cabecalho-botao-conta > span:last-child {
+      margin-left: auto;
+    }
+
+    .cabecalho-menu-conta {
+      position: static;
+      width: 100%;
+      max-width: none;
+      margin-top: 10px;
+      box-shadow: none;
+    }
+
+  }
+
+  /* ========================================
+     19. AREA DO CLIENTE PARA CELULARES
+     ======================================== */
+
+  @media (max-width: 600px) {
+
+    .pagina-cliente {
+      padding: 18px 12px;
+    }
+
+    .cliente-autenticacao {
+      border-radius: 16px;
+    }
+
+    .cliente-apresentacao {
+      padding: 24px;
+    }
+
+    .cliente-apresentacao-texto h2 {
+      font-size: 1.7rem;
+    }
+
+    .cliente-beneficios {
+      grid-template-columns: 1fr;
+    }
+
+    .cliente-painel {
+      padding: 24px 18px;
+    }
+
+    .cliente-formulario-cabecalho h1 {
+      font-size: 1.7rem;
+    }
+
+    .perfil-cabecalho {
+      padding: 22px;
+    }
+
+    .perfil-identificacao {
+      gap: 14px;
+    }
+
+    .perfil-avatar {
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
+    }
+
+    .perfil-saudacao h1 {
+      font-size: 1.5rem;
+    }
+
+    .perfil-indicadores,
+    .enderecos-indicadores,
+    .favoritos-indicadores {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .perfil-indicador {
+      padding: 16px;
+    }
+
+    .perfil-indicador strong {
+      font-size: 1.35rem;
+    }
+
+    .perfil-secao {
+      padding: 18px;
+    }
+
+    .perfil-dados {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .perfil-formulario-acoes {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .enderecos-cabecalho,
+    .favoritos-cabecalho {
+      padding: 20px;
+    }
+
+    .enderecos-cabecalho > a,
+    .enderecos-cabecalho > button,
+    .favoritos-cabecalho > a {
+      width: 100%;
+    }
+
+    .enderecos-grid,
+    .favoritos-grid,
+    .favoritos-filtros {
+      grid-template-columns: 1fr;
+    }
+
+    .endereco-cartao {
+      padding: 18px;
+    }
+
+    .favoritos-filtros {
+      padding: 16px;
+    }
+
+    .favorito-conteudo {
+      padding: 18px;
+    }
+
+    .enderecos-acoes-finais,
+    .favoritos-acoes-finais {
+      flex-direction: column;
+    }
+
+    .cliente-aviso {
+      padding: 12px;
+    }
+
+  }
+
+  /* ========================================
+     20. TELAS MENORES
+     ======================================== */
+
+  @media (max-width: 360px) {
+
+    .cabecalho .marca-nome {
+      font-size: 1.35rem;
+    }
+
+    .cabecalho .marca p {
+      font-size: 0.7rem;
+    }
+
+    .cabecalho-acesso {
+      grid-template-columns: 1fr;
+    }
+
+    .perfil-indicadores,
+    .enderecos-indicadores,
+    .favoritos-indicadores {
+      grid-template-columns: 1fr;
+    }
+
+    .perfil-identificacao {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+  }
+
+  /* ========================================
+     21. PREFERENCIAS DE ACESSIBILIDADE
+     ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .pagina-cliente,
+    .pagina-cliente *,
+    .cabecalho,
+    .cabecalho *,
+    .botao-favoritar {
+      animation: none !important;
+      transition: none !important;
+    }
+
+  }
+
+  /* ========================================
+     22. IMPRESSAO
+     ======================================== */
+
+  @media print {
+
+    .pagina-cliente {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+      color: #000000;
+      background: #ffffff;
+    }
+
+    body:has(.pagina-cliente) .cabecalho,
+    body:has(.pagina-cliente) .rodape,
+    .pagina-cliente .cliente-navegacao,
+    .pagina-cliente button,
+    .pagina-cliente .cliente-botao-primario,
+    .pagina-cliente .cliente-botao-secundario,
+    .pagina-cliente .favoritos-filtros,
+    .pagina-cliente .perfil-menu {
+      display: none !important;
+    }
+
+    .perfil-cabecalho,
+    .perfil-secao,
+    .perfil-indicador,
+    .endereco-cartao,
+    .favorito-cartao {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+
+    .perfil-cabecalho {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #cccccc;
+    }
+
+    .perfil-cabecalho h1,
+    .perfil-cabecalho p,
+    .perfil-cabecalho small,
+    .perfil-cabecalho span {
+      color: #000000;
+    }
+
+  }
+
+}
+
+/* ==========================================
+   FIM DO ARQUIVO CLIENTE.CSS
+
+   AGROFEIRA REACT
+   AREA DO CLIENTE
+   CABECALHO RESPONSIVO
+   ETAPA 11.11.2
+   ========================================== */

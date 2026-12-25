@@ -1,0 +1,50 @@
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    --cor-primaria: #194d33;
+    --cor-secundaria: #397b45;
+    --cor-destaque: #805638;
+    --cor-fundo: #f7f5ec;
+    --cor-superficie: #ffffff;
+    --cor-texto: #20352a;
+    --cor-texto-suave: #526258;
+    --cor-borda: #c5d4c7;
+    --cor-suave: #dcebdd;
+    --cor-branco: #ffffff;
+    --cor-erro: #a32020;
+    --cor-foco: #805638;
+
+    --fonte: "Segoe UI", Arial, sans-serif;
+
+    --espaco-1: 0.5rem;
+    --espaco-2: 1rem;
+    --espaco-3: 1.5rem;
+    --espaco-4: 2rem;
+    --espaco-5: 3rem;
+    --espaco-6: 4rem;
+
+    --raio: 12px;
+    --raio-grande: 24px;
+    --largura-maxima: 1280px;
+    --sombra: 0 8px 24px #194d331a;
+  }
+
+  [data-tema="escuro"] {
+    color-scheme: dark;
+
+    --cor-primaria: #194d33;
+    --cor-secundaria: #8bc99a;
+    --cor-destaque: #e0b48f;
+    --cor-fundo: #12251b;
+    --cor-superficie: #1d3527;
+    --cor-texto: #f1f7f2;
+    --cor-texto-suave: #bfd0c3;
+    --cor-borda: #526d59;
+    --cor-suave: #294c36;
+    --cor-erro: #ffaaaa;
+    --cor-foco: #e0b48f;
+    --sombra: 0 8px 24px #00000040;
+  }
+}

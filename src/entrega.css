@@ -1,0 +1,1240 @@
+
+/* ==========================================
+   AGROFEIRA REACT
+   ESTILIZACAO DO CHECKOUT
+   ETAPA 9.9 - REQUISITO R6
+   Arquivo: src/entrega.css
+   ========================================== */
+
+@layer componentes {
+
+  /* ========================================
+     1. PAGINA PRINCIPAL
+     ======================================== */
+
+  .checkout-pagina {
+    --entrega-verde: var(--cor-primaria, #194b32);
+    --entrega-verde-claro: #eaf4e7;
+    --entrega-verde-medio: #397b45;
+    --entrega-borda: var(--cor-borda, #dce5d9);
+    --entrega-branco: var(--cor-superficie, #ffffff);
+    --entrega-texto: var(--cor-texto, #253b2b);
+    --entrega-suave: var(--cor-texto-suave, #68776b);
+    --entrega-terra: #a77b43;
+    --entrega-erro: #b83232;
+
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    box-sizing: border-box;
+    color: var(--entrega-texto);
+    animation: checkoutEntrada 0.4s ease;
+  }
+
+  .checkout-pagina *,
+  .checkout-pagina *::before,
+  .checkout-pagina *::after {
+    box-sizing: border-box;
+  }
+
+  .checkout-pagina h1,
+  .checkout-pagina h2,
+  .checkout-pagina h3 {
+    color: var(--entrega-verde);
+  }
+
+  .checkout-pagina button,
+  .checkout-pagina input,
+  .checkout-pagina select,
+  .checkout-pagina textarea {
+    font: inherit;
+  }
+
+  /* ========================================
+     2. CABECALHO
+     ======================================== */
+
+  .checkout-cabecalho {
+    margin-bottom: 30px;
+  }
+
+  .checkout-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--entrega-verde);
+    text-decoration: none;
+    font-weight: 650;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  .checkout-voltar:hover {
+    transform: translateX(-4px);
+    text-decoration: underline;
+  }
+
+  .checkout-cabecalho h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  .checkout-cabecalho p {
+    color: var(--entrega-suave);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ========================================
+     3. ORGANIZACAO DAS COLUNAS
+     ======================================== */
+
+  .checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    align-items: start;
+    gap: 28px;
+  }
+
+  .checkout-conteudo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 24px;
+  }
+
+  /* ========================================
+     4. CARTOES PRINCIPAIS
+     ======================================== */
+
+  .checkout-pagina .modalidade-entrega,
+  .checkout-pagina .formulario-endereco,
+  .checkout-pagina .pontos-retirada,
+  .checkout-pagina .checkout-minimos,
+  .checkout-pagina .checkout-resumo {
+    background: var(--entrega-branco);
+    border: 1px solid var(--entrega-borda);
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+    box-shadow: 0 5px 20px rgba(25, 75, 50, 0.06);
+  }
+
+  .checkout-pagina .modalidade-entrega h2,
+  .checkout-pagina .formulario-endereco h2,
+  .checkout-pagina .pontos-retirada h2,
+  .checkout-pagina .checkout-minimos h2,
+  .checkout-pagina .checkout-resumo h2 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+    font-weight: 750;
+  }
+
+  .checkout-pagina .descricao-entrega {
+    color: var(--entrega-suave);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0 0 18px;
+  }
+
+  /* ========================================
+     5. MODALIDADES DE RECEBIMENTO
+     ======================================== */
+
+  .checkout-pagina .opcoes-entrega {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .checkout-pagina .opcao-entrega {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 130px;
+    padding: 18px;
+    text-align: left;
+    color: var(--entrega-texto);
+    background: var(--entrega-branco);
+    border: 2px solid var(--entrega-borda);
+    border-radius: 14px;
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .checkout-pagina .opcao-entrega:hover:not(:disabled):not(.opcao-indisponivel) {
+    border-color: var(--entrega-verde-medio);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(25, 75, 50, 0.10);
+  }
+
+  .checkout-pagina .opcao-selecionada {
+    border-color: var(--entrega-verde-medio);
+    background: var(--entrega-verde-claro);
+  }
+
+  .checkout-pagina .opcao-indisponivel,
+  .checkout-pagina .opcao-entrega:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f1f2ef;
+  }
+
+  .checkout-pagina .icone-modalidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #dcebd8;
+    font-size: 1.7rem;
+  }
+
+  .checkout-pagina .informacoes-modalidade {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .checkout-pagina .informacoes-modalidade h3,
+  .checkout-pagina .informacoes-modalidade strong {
+    display: block;
+    color: var(--entrega-verde);
+    margin: 0 0 5px;
+    font-size: 1rem;
+    font-weight: 750;
+  }
+
+  .checkout-pagina .informacoes-modalidade p {
+    color: var(--entrega-suave);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .checkout-pagina .etiqueta-modalidade,
+  .checkout-pagina .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e0efdb;
+    color: #2d6335;
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .checkout-pagina .indicador-selecao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    border: 2px solid var(--entrega-verde-medio);
+    border-radius: 50%;
+    color: var(--entrega-verde);
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+
+  .checkout-pagina .opcao-selecionada .indicador-selecao {
+    background: var(--entrega-verde-medio);
+    color: #ffffff;
+  }
+
+  /* ========================================
+     6. AVISOS DE RECEBIMENTO
+     ======================================== */
+
+  .checkout-pagina .aviso-modalidade,
+  .checkout-pagina .aviso-endereco,
+  .checkout-pagina .aviso-retirada {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #edf5e9;
+    border: 1px solid #d3e5d0;
+    border-left: 4px solid var(--entrega-verde-medio);
+    border-radius: 10px;
+    color: #365c3b;
+    font-size: 0.87rem;
+    line-height: 1.6;
+  }
+
+  /* ========================================
+     7. FORMULARIO DE ENDERECO
+     ======================================== */
+
+  .checkout-pagina .formulario-endereco {
+    animation: checkoutEntrada 0.3s ease;
+  }
+
+  .checkout-pagina .campo-endereco {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .checkout-pagina .campo-endereco label,
+  .checkout-pagina label.campo-endereco {
+    color: var(--entrega-texto);
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  .checkout-pagina .formulario-endereco input,
+  .checkout-pagina .formulario-endereco select,
+  .checkout-pagina .formulario-endereco textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--entrega-borda);
+    border-radius: 10px;
+    background: var(--entrega-branco);
+    color: var(--entrega-texto);
+    outline: none;
+    font-size: 0.95rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .checkout-pagina .formulario-endereco input::placeholder,
+  .checkout-pagina .formulario-endereco textarea::placeholder {
+    color: #929b91;
+  }
+
+  .checkout-pagina .formulario-endereco input:focus,
+  .checkout-pagina .formulario-endereco select:focus,
+  .checkout-pagina .formulario-endereco textarea:focus {
+    border-color: var(--entrega-verde-medio);
+    box-shadow: 0 0 0 3px rgba(57, 123, 69, 0.13);
+  }
+
+  .checkout-pagina .formulario-endereco input:disabled,
+  .checkout-pagina .formulario-endereco input[readonly] {
+    background: #f0f3ed;
+  }
+
+  .checkout-pagina .formulario-endereco textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  /* ========================================
+     8. CONSULTA DE CEP
+     ======================================== */
+
+  .checkout-pagina .consulta-cep {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .checkout-pagina .consulta-cep input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .checkout-pagina .botao-buscar-cep {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--entrega-verde);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .checkout-pagina .botao-buscar-cep:hover:not(:disabled) {
+    background: var(--entrega-verde-medio);
+    transform: translateY(-1px);
+  }
+
+  .checkout-pagina .botao-buscar-cep:disabled {
+    background: #dce3d9;
+    color: #788575;
+    cursor: not-allowed;
+  }
+
+  .checkout-pagina .mensagem-cep {
+    margin: 8px 0 12px;
+    color: var(--entrega-verde-medio);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .checkout-pagina .erro-cep,
+  .checkout-pagina .erro-entrega {
+    padding: 12px 14px;
+    margin: 10px 0;
+    background: #fff0f0;
+    border: 1px solid #efc7c7;
+    border-left: 4px solid var(--entrega-erro);
+    border-radius: 9px;
+    color: #9d2929;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  /* ========================================
+     9. ORGANIZACAO DOS CAMPOS
+     ======================================== */
+
+  .checkout-pagina .linha-endereco {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .checkout-pagina .rua-numero {
+    grid-template-columns: minmax(0, 1fr) 120px;
+  }
+
+  .checkout-pagina .cidade-uf {
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+
+  /* ========================================
+     10. PONTOS DE RETIRADA
+     ======================================== */
+
+  .checkout-pagina .pontos-retirada {
+    animation: checkoutEntrada 0.3s ease;
+  }
+
+  .checkout-pagina .progresso-retirada {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: #f1f5ed;
+    border: 1px solid var(--entrega-borda);
+    border-radius: 10px;
+    color: var(--entrega-verde);
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  .checkout-pagina .retirada-sucesso {
+    background: #e7f5e5;
+    color: #276438;
+    border-color: #b9dcb7;
+  }
+
+  .checkout-pagina .grupo-retirada {
+    padding: 18px;
+    margin-bottom: 18px;
+    border: 1px solid var(--entrega-borda);
+    border-radius: 14px;
+    background: var(--entrega-branco);
+  }
+
+  .checkout-pagina .grupo-retirada:last-child {
+    margin-bottom: 0;
+  }
+
+  .checkout-pagina .grupo-retirada h3 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    font-weight: 750;
+  }
+
+  .checkout-pagina .status-retirada {
+    display: inline-block;
+    color: var(--entrega-verde-medio);
+    font-size: 0.82rem;
+    font-weight: 650;
+    margin-bottom: 12px;
+  }
+
+  .checkout-pagina .retirada-pendente {
+    color: #996014;
+  }
+
+  .checkout-pagina .lista-pontos-retirada {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .checkout-pagina .opcao-retirada {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    background: var(--entrega-branco);
+    color: var(--entrega-texto);
+    border: 2px solid var(--entrega-borda);
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .checkout-pagina .opcao-retirada:hover:not(:disabled) {
+    border-color: var(--entrega-verde-medio);
+    transform: translateY(-1px);
+  }
+
+  .checkout-pagina .opcao-retirada.opcao-selecionada {
+    background: var(--entrega-verde-claro);
+    border-color: var(--entrega-verde-medio);
+  }
+
+  .checkout-pagina .opcao-retirada:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .checkout-pagina .icone-retirada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #e0ecdb;
+    font-size: 1.5rem;
+  }
+
+  .checkout-pagina .info-retirada {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .checkout-pagina .info-retirada strong,
+  .checkout-pagina .info-retirada h4 {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--entrega-verde);
+    font-size: 0.98rem;
+  }
+
+  .checkout-pagina .info-retirada p {
+    color: var(--entrega-suave);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 5px 0;
+  }
+
+  .checkout-pagina .observacao-retirada {
+    color: var(--entrega-suave);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .checkout-pagina .estado-vazio {
+    padding: 24px;
+    text-align: center;
+    background: #f3f5f0;
+    border-radius: 12px;
+    color: var(--entrega-suave);
+  }
+
+  /* ========================================
+     11. PEDIDOS MINIMOS POR PRODUTOR
+     ======================================== */
+
+  .checkout-pagina .checkout-produtor {
+    padding: 16px;
+    margin-top: 14px;
+    border: 1px solid var(--entrega-borda);
+    border-radius: 12px;
+    background: #f8faf6;
+  }
+
+  .checkout-pagina .checkout-produtor h3 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+  }
+
+  .checkout-pagina .checkout-produtor p {
+    margin: 7px 0;
+    font-size: 0.9rem;
+    color: var(--entrega-texto);
+  }
+
+  .checkout-pagina .checkout-produtor span {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .checkout-pagina .produtor-valido {
+    background: #edf7ea;
+    border-color: #c0debc;
+    border-left: 4px solid #397b45;
+  }
+
+  .checkout-pagina .produtor-valido span {
+    color: #276438;
+  }
+
+  .checkout-pagina .produtor-pendente {
+    background: #fff7e5;
+    border-color: #ecd49c;
+    border-left: 4px solid #d39b32;
+  }
+
+  .checkout-pagina .produtor-pendente span {
+    color: #85590f;
+  }
+
+  /* ========================================
+     12. RESUMO FINANCEIRO
+     ======================================== */
+
+  .checkout-pagina .checkout-resumo {
+    position: sticky;
+    top: 100px;
+    padding: 26px;
+    box-shadow: 0 8px 26px rgba(25, 75, 50, 0.09);
+  }
+
+  .checkout-pagina .checkout-resumo-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--entrega-borda);
+  }
+
+  .checkout-pagina .checkout-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .checkout-pagina .checkout-item > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .checkout-pagina .checkout-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--entrega-texto);
+    overflow-wrap: anywhere;
+  }
+
+  .checkout-pagina .checkout-item small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: var(--entrega-suave);
+  }
+
+  .checkout-pagina .checkout-item > span {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--entrega-verde);
+  }
+
+  .checkout-pagina .checkout-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 13px 0;
+    font-size: 0.92rem;
+  }
+
+  .checkout-pagina .checkout-linha span {
+    color: var(--entrega-suave);
+  }
+
+  .checkout-pagina .checkout-linha strong {
+    color: var(--entrega-verde);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .checkout-pagina .checkout-aviso-frete {
+    padding: 12px 14px;
+    margin: 16px 0;
+    background: #edf5e9;
+    border: 1px solid #d3e5d0;
+    border-radius: 10px;
+    color: #365c3b;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .checkout-pagina .checkout-resumo hr {
+    height: 1px;
+    border: none;
+    background: var(--entrega-borda);
+    margin: 20px 0;
+  }
+
+  /* ========================================
+     13. VALOR TOTAL
+     ======================================== */
+
+  .checkout-pagina .checkout-total {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 0;
+  }
+
+  .checkout-pagina .checkout-total span {
+    color: var(--entrega-suave);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .checkout-pagina .checkout-total strong {
+    color: var(--entrega-verde);
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========================================
+     14. PENDENCIAS DO PEDIDO
+     ======================================== */
+
+  .checkout-pagina .checkout-pendencias {
+    padding: 15px;
+    margin: 12px 0 18px;
+    background: #fff5df;
+    border: 1px solid #ecd49c;
+    border-left: 4px solid #d39b32;
+    border-radius: 10px;
+    color: #85590f;
+  }
+
+  .checkout-pagina .checkout-pendencias h3 {
+    color: #85590f;
+    font-size: 0.95rem;
+    margin: 0 0 10px;
+  }
+
+  .checkout-pagina .checkout-pendencias ul {
+    padding-left: 18px;
+    margin: 0;
+    list-style: disc;
+  }
+
+  .checkout-pagina .checkout-pendencias li {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .checkout-pagina .checkout-aprovado {
+    padding: 14px;
+    margin: 12px 0 18px;
+    background: #e6f5e3;
+    border: 1px solid #b9dcb7;
+    border-radius: 10px;
+    color: #276438;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* ========================================
+     15. BOTAO FINALIZAR PEDIDO
+     ======================================== */
+
+  .checkout-pagina .botao-finalizar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 11px;
+    background: var(--entrega-verde);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 750;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .checkout-pagina .botao-finalizar:hover:not(:disabled) {
+    background: var(--entrega-verde-medio);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(25, 75, 50, 0.20);
+  }
+
+  .checkout-pagina .botao-finalizar:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .checkout-pagina .botao-finalizar:disabled {
+    background: #dce3d9;
+    color: #737e70;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .checkout-pagina .checkout-seguranca {
+    display: block;
+    margin-top: 15px;
+    color: var(--entrega-suave);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* ========================================
+     16. CONFIRMACAO DO PEDIDO
+     ======================================== */
+
+  .checkout-pagina .pedido-confirmado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 680px;
+    margin: 30px auto;
+    padding: 40px;
+    background: var(--entrega-branco);
+    border: 1px solid var(--entrega-borda);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(25, 75, 50, 0.10);
+    text-align: center;
+    animation: checkoutEntrada 0.5s ease;
+  }
+
+  .checkout-pagina .icone-confirmacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: #e0f2dd;
+    color: #397b45;
+    font-size: 3.5rem;
+    font-weight: 800;
+    animation: checkoutConfirmacao 0.6s ease;
+  }
+
+  .checkout-pagina .pedido-confirmado h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .checkout-pagina .pedido-confirmado p {
+    margin: 0;
+    color: var(--entrega-suave);
+    line-height: 1.6;
+  }
+
+  .checkout-pagina .pedido-confirmado h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .checkout-pagina .numero-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 18px;
+    background: #f0f5ed;
+    border: 1px dashed #a9c3a6;
+    border-radius: 12px;
+  }
+
+  .checkout-pagina .numero-pedido span {
+    color: var(--entrega-suave);
+    font-size: 0.85rem;
+  }
+
+  .checkout-pagina .numero-pedido strong {
+    color: var(--entrega-verde);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .checkout-pagina .pedido-confirmado .aviso-modalidade {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* ========================================
+     17. BOTAO VOLTAR
+     ======================================== */
+
+  .checkout-pagina .botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: 1px solid var(--entrega-verde);
+    border-radius: 10px;
+    color: var(--entrega-verde);
+    font-weight: 650;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .checkout-pagina .botao-voltar:hover {
+    background: var(--entrega-verde-claro);
+  }
+
+  /* ========================================
+     18. CARREGAMENTO E ESTADOS VAZIOS
+     ======================================== */
+
+  .checkout-pagina .checkout-vazio,
+  .checkout-pagina .checkout-carregando,
+  .checkout-pagina .checkout-erro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 680px;
+    min-height: 300px;
+    margin: 30px auto;
+    padding: 35px;
+    background: var(--entrega-branco);
+    border: 1px solid var(--entrega-borda);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(25, 75, 50, 0.07);
+  }
+
+  .checkout-pagina .checkout-vazio h1,
+  .checkout-pagina .checkout-carregando h2,
+  .checkout-pagina .checkout-erro h2 {
+    margin: 0;
+  }
+
+  .checkout-pagina .checkout-vazio p,
+  .checkout-pagina .checkout-carregando p,
+  .checkout-pagina .checkout-erro p {
+    color: var(--entrega-suave);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .checkout-pagina .checkout-carregando::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 42px;
+    border: 4px solid #dcebd8;
+    border-top-color: var(--entrega-verde-medio);
+    border-radius: 50%;
+    animation: checkoutCarregando 0.8s linear infinite;
+  }
+
+  .checkout-pagina .checkout-erro {
+    border-color: #efc7c7;
+  }
+
+  .checkout-pagina .checkout-erro h2 {
+    color: var(--entrega-erro);
+  }
+
+  .checkout-pagina .checkout-erro button {
+    padding: 12px 20px;
+    background: var(--entrega-verde);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .checkout-pagina .checkout-erro a {
+    color: var(--entrega-verde);
+    text-decoration: underline;
+  }
+
+  /* ========================================
+     19. ACESSIBILIDADE
+     ======================================== */
+
+  .checkout-pagina button:focus-visible,
+  .checkout-pagina a:focus-visible,
+  .checkout-pagina input:focus-visible,
+  .checkout-pagina select:focus-visible,
+  .checkout-pagina textarea:focus-visible,
+  .checkout-pagina [tabindex]:focus-visible {
+    outline: 3px solid var(--entrega-terra);
+    outline-offset: 3px;
+  }
+
+  .checkout-pagina .opcao-entrega:focus-within,
+  .checkout-pagina .opcao-retirada:focus-within {
+    outline: 2px solid var(--entrega-terra);
+    outline-offset: 3px;
+  }
+
+  /* ========================================
+     20. ANIMACOES
+     ======================================== */
+
+  @keyframes checkoutEntrada {
+
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  }
+
+  @keyframes checkoutConfirmacao {
+
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    65% {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+  }
+
+  @keyframes checkoutCarregando {
+
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+
+  }
+
+  /* ========================================
+     21. RESPONSIVIDADE - TABLETS
+     ======================================== */
+
+  @media (max-width: 1050px) {
+
+    .checkout-layout {
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+    }
+
+    .checkout-pagina .modalidade-entrega,
+    .checkout-pagina .formulario-endereco,
+    .checkout-pagina .pontos-retirada,
+    .checkout-pagina .checkout-minimos,
+    .checkout-pagina .checkout-resumo {
+      padding: 20px;
+    }
+
+    .checkout-pagina .opcoes-entrega {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .checkout-pagina .opcao-entrega {
+      min-height: 100px;
+    }
+
+  }
+
+  /* ========================================
+     22. RESPONSIVIDADE - CELULARES
+     ======================================== */
+
+  @media (max-width: 768px) {
+
+    .checkout-pagina {
+      padding: 24px 14px 40px;
+    }
+
+    .checkout-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .checkout-conteudo {
+      gap: 18px;
+    }
+
+    .checkout-pagina .checkout-resumo {
+      position: static;
+      width: 100%;
+    }
+
+    .checkout-pagina .modalidade-entrega,
+    .checkout-pagina .formulario-endereco,
+    .checkout-pagina .pontos-retirada,
+    .checkout-pagina .checkout-minimos,
+    .checkout-pagina .checkout-resumo {
+      padding: 18px;
+      border-radius: 14px;
+    }
+
+    .checkout-pagina .opcoes-entrega {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .checkout-pagina .opcao-entrega {
+      min-height: 95px;
+      padding: 14px;
+    }
+
+    .checkout-pagina .grupo-retirada {
+      padding: 14px;
+    }
+
+    .checkout-pagina .opcao-retirada {
+      padding: 12px;
+    }
+
+    .checkout-pagina .pedido-confirmado {
+      padding: 26px 18px;
+      margin: 15px auto;
+    }
+
+    .checkout-pagina .checkout-vazio,
+    .checkout-pagina .checkout-carregando,
+    .checkout-pagina .checkout-erro {
+      padding: 24px 18px;
+      margin: 15px auto;
+    }
+
+  }
+
+  /* ========================================
+     23. TELAS PEQUENAS
+     ======================================== */
+
+  @media (max-width: 420px) {
+
+    .checkout-pagina {
+      padding: 18px 10px 30px;
+    }
+
+    .checkout-pagina .linha-endereco,
+    .checkout-pagina .rua-numero,
+    .checkout-pagina .cidade-uf {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .checkout-pagina .consulta-cep {
+      flex-direction: column;
+    }
+
+    .checkout-pagina .botao-buscar-cep {
+      width: 100%;
+    }
+
+    .checkout-pagina .icone-modalidade,
+    .checkout-pagina .icone-retirada {
+      width: 38px;
+      height: 38px;
+      font-size: 1.25rem;
+    }
+
+    .checkout-pagina .opcao-retirada {
+      gap: 9px;
+    }
+
+    .checkout-pagina .checkout-resumo {
+      padding: 16px;
+    }
+
+    .checkout-pagina .checkout-item {
+      flex-wrap: wrap;
+    }
+
+    .checkout-pagina .checkout-total strong {
+      font-size: 1.8rem;
+    }
+
+  }
+
+  /* ========================================
+     24. REDUCAO DE MOVIMENTO
+     ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .checkout-pagina,
+    .checkout-pagina *,
+    .checkout-pagina *::before,
+    .checkout-pagina *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .checkout-pagina .opcao-entrega:hover,
+    .checkout-pagina .opcao-retirada:hover,
+    .checkout-pagina .botao-finalizar:hover,
+    .checkout-pagina .botao-buscar-cep:hover,
+    .checkout-pagina .checkout-voltar:hover {
+      transform: none;
+    }
+
+  }
+
+}
+
+/* ==========================================
+   FIM DO ARQUIVO ENTREGA.CSS
+   ========================================== */

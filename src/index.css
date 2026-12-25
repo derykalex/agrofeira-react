@@ -1,0 +1,394 @@
+
+/* ==========================================
+   AGROFEIRA - ESTILIZAÇÃO PRINCIPAL
+   ========================================== */
+
+/* CAMADA BASE */
+
+@layer base {
+  body {
+    font-family: var(--fonte);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 4px;
+  }
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+@layer layout {
+  .aplicacao {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+  }
+
+  header {
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: var(--espaco-4);
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin-inline: auto;
+    padding: var(--espaco-4);
+  }
+
+  footer {
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    text-align: center;
+    padding: var(--espaco-3);
+  }
+}
+
+/* ==========================================
+   COMPONENTES GERAIS
+   ========================================== */
+
+@layer componentes {
+  main h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: var(--espaco-2);
+  }
+
+  .marca-nome {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+  }
+
+  .cabecalho nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-3);
+  }
+
+  .cabecalho nav a {
+    color: inherit;
+    text-decoration: none;
+    padding: var(--espaco-1) var(--espaco-2);
+    border-radius: var(--raio);
+    transition: background 0.2s;
+  }
+
+  .cabecalho nav a:hover,
+  .cabecalho nav a.active {
+    background: var(--cor-suave);
+    color: var(--cor-primaria);
+  }
+
+  .hero {
+    background: var(--cor-superficie);
+    padding: clamp(1rem, 5vw, 4rem);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-block: var(--espaco-2);
+    color: var(--cor-secundaria);
+  }
+
+  .etiqueta {
+    display: inline-block;
+    padding: var(--espaco-1) var(--espaco-2);
+    border-radius: var(--raio);
+    background: var(--cor-suave);
+    color: var(--cor-texto);
+  }
+
+  .botao {
+    display: inline-block;
+    margin-top: var(--espaco-3);
+    padding: var(--espaco-2) var(--espaco-3);
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    text-decoration: none;
+    border-radius: var(--raio);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .botao:hover:not(:disabled) {
+    background: #28613e;
+  }
+
+  .botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ==========================================
+   CATÁLOGO DE PRODUTOS
+   ========================================== */
+
+@layer componentes {
+  .grade-produtos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-3);
+  }
+
+  .cartao-produto {
+    container-type: inline-size;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
+  }
+
+  .cartao-produto:hover {
+    transform: translateY(-4px);
+  }
+
+  .cartao-produto a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cartao-produto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .cartao-conteudo {
+    padding: var(--espaco-2);
+  }
+
+  .cartao-conteudo h2 {
+    margin-top: var(--espaco-1);
+    margin-bottom: var(--espaco-1);
+  }
+
+  .selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1);
+  }
+
+  .produtor-nome {
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+  }
+
+  .preco {
+    color: var(--cor-secundaria);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: var(--espaco-2);
+  }
+
+  .preco small {
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .esgotado {
+    color: var(--cor-erro);
+    padding: var(--espaco-1);
+    font-weight: 700;
+  }
+
+  .cartao-produto:has(.esgotado) {
+    border-color: var(--cor-erro);
+  }
+
+  .contagem {
+    margin-top: var(--espaco-2);
+    font-weight: 600;
+  }
+
+  /* CONSULTA AO TAMANHO DO COMPONENTE */
+
+  @container (max-width: 240px) {
+    .cartao-produto img {
+      height: 150px;
+    }
+
+    .cartao-conteudo {
+      padding: var(--espaco-1);
+    }
+
+    .preco {
+      font-size: 1.1rem;
+    }
+  }
+
+  /* RESPONSIVIDADE DO CATÁLOGO */
+
+  @media (min-width: 600px) {
+    .grade-produtos {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grade-produtos {
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .grade-produtos {
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+/* ==========================================
+   ETAPA 6 - PAINEL DE BUSCA E FILTROS
+   Requisito R3 - AgroFeira
+   ========================================== */
+
+@layer componentes {
+  .painel-filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-2);
+    padding: var(--espaco-3);
+    margin-block: var(--espaco-3);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra);
+    align-items: center;
+  }
+
+  .campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    min-width: 0;
+  }
+
+  .campo-filtro label {
+    font-weight: 600;
+  }
+
+  .campo-filtro input,
+  .campo-filtro select {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--espaco-1) var(--espaco-2);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+  }
+
+  .campo-filtro small {
+    color: var(--cor-texto-suave);
+    font-size: 0.8rem;
+  }
+
+  .filtro-safra {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filtro-safra input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--cor-secundaria);
+    flex-shrink: 0;
+  }
+
+  .botao-limpar {
+    min-height: 48px;
+    padding: var(--espaco-2);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .botao-limpar:hover {
+    background: #28613e;
+    transform: translateY(-2px);
+  }
+
+  .estado-vazio {
+    text-align: center;
+    padding: var(--espaco-6, 48px) var(--espaco-2);
+    margin-top: var(--espaco-3);
+    background: var(--cor-superficie);
+    border-radius: var(--raio-grande);
+  }
+
+  @media (min-width: 700px) {
+    .painel-filtros {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .painel-filtros {
+      grid-template-columns:
+        2fr 1.5fr 1fr auto;
+    }
+  }
+}
+
+/* ==========================================
+   UTILITÁRIOS E RESPONSIVIDADE GERAL
+   ========================================== */
+
+@layer utilitarios {
+  @media (max-width: 600px) {
+    header,
+    main,
+    footer {
+      padding: var(--espaco-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cartao-produto,
+    .botao,
+    .botao-limpar,
+    .cabecalho nav a {
+      transition: none;
+    }
+
+    .cartao-produto:hover,
+    .botao-limpar:hover {
+      transform: none;
+    }
+  }
+}
+
+/* FIM DO ARQUIVO INDEX.CSS */
