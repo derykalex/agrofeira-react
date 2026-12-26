@@ -2,7 +2,7 @@
 /* ==========================================
    AGROFEIRA REACT
    PERFIL PUBLICO INTEGRADO DO PRODUTOR
-   ETAPA 12.15.5
+   ETAPA 12.15.5 - CORRECAO DO PERFIL
    Arquivo: src/paginas/Produtor.jsx
    ========================================== */
 
@@ -163,7 +163,7 @@ export default function Produtor() {
    03. PERFIL PUBLICO DO PRODUTOR
    ========================================== */
 
-function PerfilPublicoProdutor({
+export function PerfilPublicoProdutor({
   produtor,
   idProdutor,
   dadosCatalogo,
@@ -222,6 +222,24 @@ function PerfilPublicoProdutor({
 
   const produtorLocal =
     produtor.origem === "local";
+
+  // A API oficial informa "propriedade" como objeto com
+  // características rurais. Cadastros locais usam um nome em texto.
+  // Apenas o nome textual deve ser renderizado como filho do React.
+  const nomeProdutor =
+    typeof produtor.nome === "string" && produtor.nome.trim()
+      ? produtor.nome.trim()
+      : "Produtor rural";
+
+  const propriedade =
+    typeof produtor.propriedade === "string"
+      ? produtor.propriedade
+      : produtor.propriedade?.nome;
+
+  const nomePropriedade =
+    typeof propriedade === "string" && propriedade.trim()
+      ? propriedade.trim()
+      : nomeProdutor;
 
   /* ========================================
      05. INTEGRACAO DOS PRODUTOS
@@ -446,15 +464,11 @@ function PerfilPublicoProdutor({
             />
           )}
 
-          <h1>
-            {produtor.propriedade ||
-              produtor.nome}
-          </h1>
+          <h1>{nomePropriedade}</h1>
 
-          {produtor.propriedade &&
-            produtor.propriedade !== produtor.nome && (
-              <p>{produtor.nome}</p>
-            )}
+          {nomePropriedade !== nomeProdutor && (
+            <p>{nomeProdutor}</p>
+          )}
 
           <p>
             📍 {produtor.comunidade ||
@@ -560,8 +574,7 @@ function PerfilPublicoProdutor({
 
             <p>
               <strong>Propriedade:</strong>{" "}
-              {produtor.propriedade ||
-                produtor.nome}
+              {nomePropriedade}
             </p>
 
             <p>
